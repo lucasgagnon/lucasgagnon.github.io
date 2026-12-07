@@ -1,19 +1,57 @@
 ---
 layout: default
 title: CV - Lucas Gagnon
-section: cv
 ---
-<main id="main-content" class="layout single-column">
-  <section class="bubble">
-    <h1 class="page-title">Curriculum vitae</h1>
-    <p>Lucas Gagnon is an RTPC Assistant Professor of Mathematics at the University of Southern California. He was a postdoctoral visitor at York University from 2022 to 2025 and earned his Ph.D. in Mathematics at the University of Colorado Boulder in 2022.</p>
-    <p>See <a href="{{ '/research.html' | relative_url }}">Research</a> for publications and preprints and <a href="{{ '/teaching.html' | relative_url }}">Teaching</a> for courses and teaching experience.</p>
-    <div class="actions">
-      <a class="button" href="Documents/Gagnon_CV.pdf" download>Download CV (PDF)</a>
-      <a href="Documents/Gagnon_CV.pdf">Open CV (PDF)</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV - Lucas Gagnon</title>
+  <link rel="stylesheet" href="style.css?v=20260918-ratio2">
+  <style>
+    .layout main {
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    .layout main .page-title {
+      font-size: 1.625rem;
+      font-weight: 700;
+    }
+
+    .layout main h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 620px) {
+      .layout main {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body class="cv-page">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-title" href="index.html">Lucas Gagnon</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="cv.html" aria-current="page">CV</a>
+      </nav>
     </div>
-    <object data="Documents/Gagnon_CV.pdf" type="application/pdf" class="cv-pdf" title="Lucas Gagnon curriculum vitae">
-      <p><a href="Documents/Gagnon_CV.pdf">Open Lucas Gagnon’s CV (PDF)</a></p>
-    </object>
-  </section>
-</main>
+  </header>
+
+  <div class="layout cv-layout">
+    <main>
+      <section class="bubble cv-bubble" aria-label="Curriculum vitae">
+        <p><a href="Documents/Gagnon_CV.pdf" target="_blank" rel="noopener">Open in a new window</a>.</p>
+        <object data="Documents/Gagnon_CV.pdf" type="application/pdf" class="cv-pdf" title="Lucas Gagnon curriculum vitae"></object>
+        </section>
+    </main>
+  </div>
+</body>
+</html>
