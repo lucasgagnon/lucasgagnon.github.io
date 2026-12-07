@@ -47,7 +47,7 @@ title: Research - Lucas Gagnon
       display: contents;
     }
 
-    @media (min-width: 861px) {
+    @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
       .image-column {
         overflow: hidden;
         overflow: clip;
@@ -57,6 +57,13 @@ title: Research - Lucas Gagnon
       .image-rail-track {
         display: flow-root;
         will-change: transform;
+      }
+    }
+    @media (min-width: 861px) and (prefers-reduced-motion: reduce) {
+      .image-column {
+        position: static;
+        max-height: none;
+        overflow: visible;
       }
     }
   </style>
@@ -75,7 +82,7 @@ title: Research - Lucas Gagnon
   </header>
 
   <div class="layout">
-    <main>
+    <main id="main-content" tabindex="-1">
       <section class="bubble">
         <h1 class="page-title">Research Interests</h1>
         <p>
@@ -159,7 +166,7 @@ title: Research - Lucas Gagnon
       const main = document.querySelector(".layout main");
       const rail = document.querySelector(".image-column");
       const track = rail?.querySelector(".image-rail-track");
-      const desktop = window.matchMedia("(min-width: 861px)");
+      const animatedRail = window.matchMedia("(min-width: 861px) and (prefers-reduced-motion: no-preference)");
 
       if (!main || !rail || !track) return;
 
@@ -188,7 +195,7 @@ title: Research - Lucas Gagnon
       const renderRail = () => {
         frameRequested = false;
 
-        if (!desktop.matches) {
+        if (!animatedRail.matches) {
           track.style.removeProperty("transform");
           lastOffset = null;
           return;
@@ -222,7 +229,7 @@ title: Research - Lucas Gagnon
       const images = track.querySelectorAll("img");
       const prepareImages = () => {
         // Load the whole desktop rail before its final height is measured.
-        if (desktop.matches) images.forEach((image) => { image.loading = "eager"; });
+        if (animatedRail.matches) images.forEach((image) => { image.loading = "eager"; });
         invalidate();
       };
 
@@ -234,7 +241,7 @@ title: Research - Lucas Gagnon
       window.addEventListener("resize", invalidate);
       window.addEventListener("load", invalidate);
       window.addEventListener("pageshow", invalidate);
-      desktop.addEventListener("change", prepareImages);
+      animatedRail.addEventListener("change", prepareImages);
 
       if ("ResizeObserver" in window) {
         const observer = new ResizeObserver(invalidate);
