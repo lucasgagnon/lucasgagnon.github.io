@@ -1,236 +1,185 @@
 ---
 layout: default
 title: Research - Lucas Gagnon
+section: research
+math: true
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Research - Lucas Gagnon</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .layout main {
-      font-size: 0.9375rem;
-      line-height: 1.5;
-    }
+<div class="layout research-layout">
+  <main id="main-content">
+    <section class="bubble">
+      <h1 class="page-title">Research Interests</h1>
+      <p>
+        <a href="https://arxiv.org/a/gagnon_l_1.html">My papers on arXiv</a> · <a href="Documents/GagnonResearchStatement.pdf">Research statement (PDF)</a>
+      </p>
+      <p>
+        My work investigates how counting problems structure objects in algebraic geometry and representation theory.
+        I enjoy working in and around combinatorial representation theory, Schubert calculus, and quasisymmetric function theory.
+        For background, see <a href="https://arxiv.org/abs/math/9707221">Combinatorial Representation Theory</a>, <a href="https://arxiv.org/abs/2506.21064">Introduction to the Cohomology of the Flag Variety</a>, and <a href="https://arxiv.org/abs/1810.07148">Recent Trends in Quasisymmetric Functions</a>.
+      </p>
+      <p>
+        I also enjoy mentoring student projects in algebra and combinatorics.  If you are an undergraduate looking for a project, get in touch!
+      </p>
 
-    .layout main .page-title {
-      font-size: 1.625rem;
-      font-weight: 700;
-    }
-
-    .layout main h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-
-    @media (max-width: 620px) {
-      .layout main {
-        font-size: 1rem;
-      }
-    }
-
-    .image-box img {
-      border-color: var(--line);
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    @media (max-width: 620px) {
-      .image-box img {
-        border-radius: 9px;
-      }
-    }
-
-    .image-rail-track {
-      display: contents;
-    }
-
-    @media (min-width: 861px) {
-      .image-column {
-        overflow: hidden;
-        overflow: clip;
-        overflow-anchor: none;
-      }
-
-      .image-rail-track {
-        display: flow-root;
-        will-change: transform;
-      }
-    }
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="site-title" href="index.html">Lucas Gagnon</a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="research.html" aria-current="page">Research</a>
-        <a href="teaching.html">Teaching</a>
-        <a href="cv.html">CV</a>
+      <nav class="section-links" aria-label="Research sections">
+        <a href="#preprints">Preprints</a>
+        <a href="#publications">Published articles</a>
+        <a href="#work-in-progress">Work in progress</a>
       </nav>
-    </div>
-  </header>
+    </section>
 
-  <div class="layout">
-    <main>
-      <section class="bubble">
-        <h1 class="page-title">Research Interests</h1>
-        <p>
-          Quick links to: <a href="https://arxiv.org/a/gagnon_l_1.html">my papers on arXiv</a> and <a href="Documents/GagnonResearchStatement.pdf">a research statement</a>.
-        </p>
-        <p>
-          My work investigates how counting problems structure objects in algebraic geometry and representation theory.
-          I enjoy working in and around combinatorial representation theory, Schubert calculus, and quasisymmetric function theory.
-          Expositions of these areas can be respectively found <a href="https://arxiv.org/abs/math/9707221.pdf">here</a>, <a href="https://arxiv.org/abs/2506.21064">here</a>, and <a href="https://arxiv.org/abs/1810.07148">here</a>
-        </p>
-        <p>
-          I also enjoy mentoring student projects in algebra and combinatorics.  If you are an undergraduate looking for a project, get in touch!
-        </p>
+    <section class="bubble" id="preprints">
+      <h2>Submitted preprints</h2>
+      <ol class="paper-list">
+        <li value="10">
+          <h3>Formulas for Koornwinder Polynomials</h3>
+          <p class="paper-meta">With <a href="https://sites.google.com/view/l-colmenarejo/home">Laura Colmenarejo</a> and <a href="https://math.soimeme.org/~arunram/">Arun Ram</a></p>
+          <p class="paper-links">
+            <a href="https://arxiv.org/abs/2608.02810">arXiv:2608.02810</a>
+            <a href="https://github.com/lucasgagnon/KoornwinderPolynomials">SageMath code</a>
+          </p>
+        </li>
+        <li value="9">
+          <h3>The Quasisymmetric Grassmannian</h3>
+          <p class="paper-meta">With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a></p>
+          <p class="paper-links">
+            <a href="https://arxiv.org/abs/2604.24903">arXiv:2604.24903</a>
+          </p>
+        </li>
+        <li value="8" id="coxeter-flag-variety">
+          <h3>The Coxeter Flag Variety</h3>
+          <p class="paper-meta">With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a></p>
+          <p class="paper-links">
+            <a href="https://arxiv.org/abs/2601.23111">arXiv:2601.23111</a>
+            <a href="https://sites.math.washington.edu/fpsac2026/public/abstracts/gagnon.pdf">FPSAC abstract</a>
+            <a href="Documents/FPSAC.26.Gagnon.Poster.pdf">Poster</a>
+          </p>
+        </li>
+        <li value="5">
+          <h3>Equivariant quasisymmetry and noncrossing partitions</h3>
+          <p class="paper-meta">With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://math.univ-lyon1.fr/~nadeau/">Philippe Nadeau</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a></p>
+          <p class="paper-links">
+            <a href="https://arxiv.org/abs/2504.15234">arXiv:2504.15234</a>
+          </p>
+        </li>
+      </ol>
+    </section>
 
-      </section>
-      
-      <section class="bubble">
-        <h2>Submitted preprints</h2>
-        <ol>
-          <li value="10"><b>Formulas for Koornwinder Polynomials</b>. <a href="https://arxiv.org/abs/2608.02810 ">arXiv:2608.02810 </a> <br> This article has accompanying <a href="https://github.com/lucasgagnon/KoornwinderPolynomials">Sagemath code</a>. <br> With <a href="https://sites.google.com/view/l-colmenarejo/home">Laura Colmenarejo</a> and <a href="https://math.soimeme.org/~arunram/">Arun Ram</a>.</li>
-          <li value="9"><b>The Quasisymmetric Grassmannian</b>. <a href="https://arxiv.org/abs/2604.24903">arXiv:2604.24903</a>.<br> With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a>.  </li>
-          <li value="8"><b>The Coxeter Flag Variety</b>. <a href="https://arxiv.org/abs/2601.23111">arXiv:2601.23111</a>. <br> See also the peer-reviewed FPSAC <a href="https://sites.math.washington.edu/fpsac2026/public/abstracts/gagnon.pdf">extended abstract</a> and accompanying <a href="Documents/FPSAC.26.Gagnon.Poster.pdf">poster</a>. <br>With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a>.  </li>
-          <li value="5"><b>Equivariant quasisymmetry and noncrossing partitions</b>. <a href="https://arxiv.org/abs/2504.15234">arXiv:2504.15234</a>. <br> With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://math.univ-lyon1.fr/~nadeau/">Philippe Nadeau</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a>. </li>
-          </ol>
-      </section>
+    <section class="bubble" id="publications">
+      <h2>Published articles</h2>
+      <ol class="paper-list">
+        <li value="7">
+          <h3>The quasisymmetric flag variety: a toric complex on noncrossing partitions</h3>
+          <p class="paper-meta">With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://math.univ-lyon1.fr/~nadeau/">Philippe Nadeau</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a> · Forum of Mathematics, Pi</p>
+          <p class="paper-links">
+            <a href="https://arxiv.org/abs/2508.12171">arXiv:2508.12171</a>
+            <a href="https://doi.org/10.1017/fmp.2026.10034">Journal</a>
+          </p>
+        </li>
+        <li value="6">
+          <h3>When are Hopf algebras determined by integer sequences?</h3>
+          <p class="paper-meta">With Nicolas Andrews, <a href="https://felixgelinas.github.io">Felix Gelinas</a>, Eric Schlums, and <a href="https://garsia.math.yorku.ca/~zabrocki/">Mike Zabrocki</a> · Journal of Pure and Applied Algebra</p>
+          <p class="paper-links">
+            <a href="https://arxiv.org/abs/2505.06941">arXiv:2505.06941</a>
+            <a href="https://doi.org/10.1016/j.jpaa.2026.108326">Journal</a>
+          </p>
+        </li>
+        <li value="4">
+          <h3>The excedance quotient of the Bruhat order, Quasisymmetric Varieties and Temperley-Lieb algebras</h3>
+          <p class="paper-meta">With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a> · Journal of the London Mathematical Society</p>
+          <p class="paper-links">
+            <a href="https://arxiv.org/abs/2302.10814">arXiv:2302.10814</a>
+            <a href="https://doi.org/10.1112/jlms.13007">Journal</a>
+            <a href="https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2024/67.html">FPSAC abstract</a>
+            <a href="https://fpsac2024.rub.de/public/submitted_posters/gagnon.pdf">Poster</a>
+          </p>
+        </li>
+        <li value="3">
+          <h3>A unipotent realization of the chromatic quasisymmetric function</h3>
+          <p class="paper-meta">Algebra and Number Theory</p>
+          <p class="paper-links">
+            <a href="https://arxiv.org/abs/2211.06981">arXiv:2211.06981</a>
+            <a href="https://doi.org/10.2140/ant.2024.18.1737">Journal</a>
+            <a href="https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2023/72.pdf">FPSAC abstract</a>
+            <a href="https://fpsac23.math.ucdavis.edu/schedule/slides/Poster%20session%202/21%20FPSAC.23.Gagnon.Poster.pdf">Poster</a>
+          </p>
+        </li>
+        <li value="2">
+          <h3>A GL-compatible Hopf algebra of unitriangular class functions</h3>
+          <p class="paper-meta">Journal of Algebra</p>
+          <p class="paper-links">
+            <a href="https://arxiv.org/abs/2211.05960">arXiv:2211.05960</a>
+            <a href="https://doi.org/10.1016/j.jalgebra.2023.05.040">Journal</a>
+          </p>
+        </li>
+        <li value="1">
+          <h3>The combinatorics of normal subgroups in the unipotent upper triangular group</h3>
+          <p class="paper-meta">Combinatorial Theory</p>
+          <p class="paper-links">
+            <a href="https://arxiv.org/abs/2012.00108">arXiv:2012.00108</a>
+            <a href="https://doi.org/10.5070/C61055381">Journal</a>
+          </p>
+        </li>
+      </ol>
+    </section>
 
-      <section class="bubble">
-        <h2>Published articles</h2>
-        <ol>
-          <li value="7"><b>The quasisymmetric flag variety: a toric complex on noncrossing partitions</b>.  <a href="https://arxiv.org/abs/2508.12171">arXiv:2508.12171</a>. <br> Published in <a href="https://doi.org/10.1017/fmp.2026.10034">Forum of Mathematics, Pi</a>. <br> With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://math.univ-lyon1.fr/~nadeau/">Philippe Nadeau</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a>. </li>
-          <li value="6"><b>When are Hopf algebras determined by integer sequences?</b> <a href="https://arxiv.org/abs/2505.06941">arXiv:2505.06941</a>. <br> Published in <a href="https://doi.org/10.1016/j.jpaa.2026.108326">Journal of Pure and Applied Algebra</a>. <br> With Nicolas Andrews, <a href="https://felixgelinas.github.io">Felix Gelinas</a>, Eric Schlums, and <a href="">Mike Zabrocki</a>. </li>
-          <li value="4"><b>The excedance quotient of the Bruhat order, Quasisymmetric Varieties and Temperley-Lieb algebras</b>. <a href="https://arxiv.org/abs/2302.10814">arXiv:2302.10814</a>. <br> Published in <a href="https://doi.org/10.1112/jlms.13007">JLMS</a>. See also the the peer-reviewed FPSAC <a href="https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2024/67.html">extended abstract</a> and accompanying <a href="https://fpsac2024.rub.de/public/submitted_posters/gagnon.pdf">poster</a>.  <br> With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>.</li>
-          <li value="3"><b>A unipotent realization of the chromatic quasisymmetric function</b>. <a href="https://arxiv.org/abs/2211.06981">arXiv:2211.06981</a>. <br> Published in <a href="https://doi.org/10.2140/ant.2024.18.1737">Algebra and Number Theory</a>. See also the the peer-reviewed FPSAC <a href="https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2024/67.html">extended abstract</a> and accompanying <a href="http://fpsac23.math.ucdavis.edu/schedule/slides/Poster%20session%202/21%20FPSAC.23.Gagnon.Poster.pdf">poster</a>.</li>
-          <li value="2"><b>A GL-compatible Hopf algebra of unitriangular class functions</b>.  <a href="https://arxiv.org/abs/2211.05960">arXiv:2211.06981</a>.<br> Published in <a href="https://doi.org/10.1016/j.jalgebra.2023.05.040">Journal of Algebra</a>.</li>
-          <li value="1"><b>The combinatorics of normal subgroups in the unipotent upper triangular group</b>.  <a href="https://arxiv.org/abs/2012.00108">arXiv:2012.00108</a>. <br> Published in <a href="https://doi.org/10.5070/C61055381">Combinatorial Theory</a>.</li>
-        </ol>
-      </section>
-      
-      <section class="bubble">
-        <h2>In preparation</h2>
-        <p>
-          If you'd like to know more about these projects, get in touch. 
-        </p>
-        <ul>
-          <li><b>Components of subregular $\Delta$-Hessenberg varieties</b>.  <br>With <a href="https://www.uidaho.edu/people/awoo">Alex Woo</a> and <a href="https://carolezijingzhuang.github.io/AcademicWebsite/">Zijing (Carole) Zhuang</a>. </li>
-          <li><b>The peak quasisymmetric flag variety I: Schubert calculus</b>.  <br> With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a>.  </li>
-          <li><b>Puzzle rules for multiplying forest polynomials</b>. <br>  With Justin Beatty, Parker Valdimiroff, and <a href="https://sites.google.com/view/jiayi-wen">Jiayi Wen</a>.  </li>
-          <li><b>Comparing Cherednik algebras</b>.  <br> With <a href="https://sites.google.com/view/l-colmenarejo/home">Laura Colmenarejo</a>, <a href="https://euclid.colorado.edu/~thiemn/">Nat Thiem</a>, and <a href="https://math.soimeme.org/~arunram/">Arun Ram</a>.</li>
-        </ul>
-      </section>
-    </main>
-
-    <aside class="image-column" aria-label="Research blackboard photographs">
-      <div class="image-rail-track">
-        <div class="image-box"><img src="Images/IMG_0022.jpeg" alt="Research blackboard 1" loading="lazy"></div>
-        <div class="image-box"><img src="Images/IMG_0340.jpeg" alt="Research blackboard 2" loading="lazy"></div>
-        <div class="image-box"><img src="Images/IMG_0652.jpeg" alt="Research blackboard 3" loading="lazy"></div>
-        <div class="image-box"><img src="Images/IMG_1328.jpeg" alt="Research blackboard 4" loading="lazy"></div>
-        <div class="image-box"><img src="Images/IMG_0749.jpeg" alt="Research blackboard 5" loading="lazy"></div>
-      </div>
-    </aside>
-  </div>
-
-  <script>
-    (() => {
-      const main = document.querySelector(".layout main");
-      const rail = document.querySelector(".image-column");
-      const track = rail?.querySelector(".image-rail-track");
-      const desktop = window.matchMedia("(min-width: 861px)");
-
-      if (!main || !rail || !track) return;
-
-      let frameRequested = false;
-      let needsMeasure = true;
-      let scrollStart = 0;
-      let mainTravel = 0;
-      let imageTravel = 0;
-      let lastOffset = null;
-
-      const measure = () => {
-        const mainRect = main.getBoundingClientRect();
-        const railHeight = rail.getBoundingClientRect().height;
-        const imageHeight = track.getBoundingClientRect().height;
-        const stickyTop = parseFloat(window.getComputedStyle(rail).top) || 0;
-        const mainTop = mainRect.top + window.scrollY;
-        const pageEnd = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-
-        scrollStart = Math.max(0, mainTop - stickyTop);
-        const scrollEnd = Math.min(pageEnd, mainTop + mainRect.height - stickyTop - railHeight);
-        mainTravel = Math.max(0, scrollEnd - scrollStart);
-        imageTravel = Math.max(0, imageHeight - railHeight);
-        needsMeasure = false;
-      };
-
-      const renderRail = () => {
-        frameRequested = false;
-
-        if (!desktop.matches) {
-          track.style.removeProperty("transform");
-          lastOffset = null;
-          return;
-        }
-
-        // Measure only when the layout changes, never on ordinary scroll frames.
-        if (needsMeasure) measure();
-        const progress = mainTravel > 0
-          ? Math.min(1, Math.max(0, (window.scrollY - scrollStart) / mainTravel))
-          : 0;
-        const offset = progress * imageTravel;
-
-        if (offset !== lastOffset) {
-          // Direct, fractional-pixel movement follows the page without easing lag.
-          track.style.transform = `translate3d(0, ${-offset}px, 0)`;
-          lastOffset = offset;
-        }
-      };
-
-      const requestRender = () => {
-        if (frameRequested) return;
-        frameRequested = true;
-        window.requestAnimationFrame(renderRail);
-      };
-
-      const invalidate = () => {
-        needsMeasure = true;
-        requestRender();
-      };
-
-      const images = track.querySelectorAll("img");
-      const prepareImages = () => {
-        // Load the whole desktop rail before its final height is measured.
-        if (desktop.matches) images.forEach((image) => { image.loading = "eager"; });
-        invalidate();
-      };
-
-      images.forEach((image) => {
-        image.addEventListener("load", invalidate);
-        image.addEventListener("error", invalidate);
-      });
-      window.addEventListener("scroll", requestRender, { passive: true });
-      window.addEventListener("resize", invalidate);
-      window.addEventListener("load", invalidate);
-      window.addEventListener("pageshow", invalidate);
-      desktop.addEventListener("change", prepareImages);
-
-      if ("ResizeObserver" in window) {
-        const observer = new ResizeObserver(invalidate);
-        observer.observe(main);
-        observer.observe(rail);
-        observer.observe(track);
-      }
-      if (document.fonts) document.fonts.ready.then(invalidate);
-
-      prepareImages();
-    })();
-  </script>
-</body>
-</html>
+    <section class="bubble" id="work-in-progress">
+      <h2>In preparation</h2>
+      <p>
+        If you'd like to know more about these projects, get in touch.
+      </p>
+      <ul class="paper-list">
+        <li>
+          <h3>Components of subregular $\Delta$-Hessenberg varieties</h3>
+          <p class="paper-meta">With <a href="https://www.uidaho.edu/people/awoo">Alex Woo</a> and <a href="https://carolezijingzhuang.github.io/AcademicWebsite/">Zijing (Carole) Zhuang</a></p>
+        </li>
+        <li>
+          <h3>The peak quasisymmetric flag variety I: Schubert calculus</h3>
+          <p class="paper-meta">With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a></p>
+        </li>
+        <li>
+          <h3>Puzzle rules for multiplying forest polynomials</h3>
+          <p class="paper-meta">With Justin Beatty, Parker Valdimiroff, and <a href="https://sites.google.com/view/jiayi-wen">Jiayi Wen</a></p>
+        </li>
+        <li>
+          <h3>Comparing Cherednik algebras</h3>
+          <p class="paper-meta">With <a href="https://sites.google.com/view/l-colmenarejo/home">Laura Colmenarejo</a>, <a href="https://euclid.colorado.edu/~thiemn/">Nat Thiem</a>, and <a href="https://math.soimeme.org/~arunram/">Arun Ram</a></p>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <aside class="research-gallery" aria-labelledby="gallery-heading">
+    <h2 id="gallery-heading">Research at the blackboard</h2>
+    <figure>
+      <img src="Images/responsive/IMG_0022-640.webp"
+           srcset="Images/responsive/IMG_0022-320.webp 320w, Images/responsive/IMG_0022-640.webp 640w"
+           sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 860px) 45vw, 320px"
+           width="640" height="376" loading="lazy" alt="">
+      <figcaption>Rows of chalk diagrams with nested arcs.</figcaption>
+    </figure>
+    <figure>
+      <img src="Images/responsive/IMG_0340-640.webp"
+           srcset="Images/responsive/IMG_0340-320.webp 320w, Images/responsive/IMG_0340-640.webp 640w"
+           sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 860px) 45vw, 320px"
+           width="640" height="708" loading="lazy" alt="Chalk calculations and arc diagrams.">
+    </figure>
+    <figure>
+      <img src="Images/responsive/IMG_0652-640.webp"
+           srcset="Images/responsive/IMG_0652-320.webp 320w, Images/responsive/IMG_0652-640.webp 640w"
+           sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 860px) 45vw, 320px"
+           width="640" height="285" loading="lazy" alt="">
+      <figcaption>A network of chalk diagrams connected by arrows.</figcaption>
+    </figure>
+    <figure>
+      <img src="Images/responsive/IMG_1328-640.webp"
+           srcset="Images/responsive/IMG_1328-320.webp 320w, Images/responsive/IMG_1328-640.webp 640w"
+           sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 860px) 45vw, 320px"
+           width="640" height="613" loading="lazy" alt="Rows of handwritten calculations on a blackboard.">
+    </figure>
+    <figure>
+      <img src="Images/responsive/IMG_0749-640.webp"
+           srcset="Images/responsive/IMG_0749-320.webp 320w, Images/responsive/IMG_0749-640.webp 640w"
+           sizes="(max-width: 480px) calc(100vw - 2rem), (max-width: 860px) 45vw, 320px"
+           width="640" height="378" loading="lazy" alt="Blackboard notes with branching diagrams and triangular arrays.">
+    </figure>
+  </aside>
+</div>

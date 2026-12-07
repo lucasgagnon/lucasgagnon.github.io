@@ -1,0 +1,12 @@
+- label: Home
+  url: /
+  section: home
+- label: Research
+  url: /research.html
+  section: research
+- label: Teaching
+  url: /teaching.html
+  section: teaching
+- label: CV
+  url: /cv.html
+  section: cv

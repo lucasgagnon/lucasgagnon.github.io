@@ -1,87 +1,33 @@
 ---
 layout: default
 title: Lucas Gagnon
+section: home
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lucas Gagnon – Home</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .layout main {
-      font-size: 0.9375rem;
-      line-height: 1.5;
-    }
-
-    .layout main .page-title {
-      font-size: 1.625rem;
-      font-weight: 700;
-    }
-
-    .layout main h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-
-    @media (max-width: 620px) {
-      .layout main {
-        font-size: 1rem;
-      }
-    }
-
-    .image-box img {
-      border-color: var(--line);
-      box-shadow: var(--shadow);
-    }
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="site-title" href="index.html">Lucas Gagnon</a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="research.html">Research</a>
-        <a href="teaching.html">Teaching</a>
-        <a href="cv.html">CV</a>
-      </nav>
+<main id="main-content" class="layout single-column home-layout">
+  <section class="bubble profile">
+    <div>
+      <h1 class="page-title">Lucas Gagnon</h1>
+      <p class="profile-role">RTPC Assistant Professor of Mathematics<br>University of Southern California</p>
+      <p>I work in algebraic combinatorics and combinatorial representation theory. I study how counting problems reveal the structure of objects in algebraic geometry and representation theory.</p>
+      <a class="button" href="{{ '/research.html' | relative_url }}">Explore my research</a>
     </div>
-  </header>
-
-  <div class="layout">
-    <main>
-      <section class="bubble">
-        <h1 class="page-title">Welcome</h1>
-        <p>
-          <b>Mathematical Biography:</b> I am an RTPC (non-tenure track/postdoc) Assistant Professor at the University of Southern California. 
-          My faculty mentor is <a href="https://dornsife.usc.edu/samihassaf/">Sami Assaf</a>.  
-          Previously, I was a postdoctoral visitor at York University with <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>.  
-          I completed my Ph.D. in 2022 at the University of Colorado Boulder under the supervision of <a href="http://euclid.colorado.edu/~thiemn/">Nat Thiem</a>.  
-          Earlier still, I earned my Bachelor of Arts from Macalester College.
-        </p>
-        <p>
-          <b>Research:</b>  I work in algebraic combinatorics and combinatorial representation theory.  
-          My travel is supported by an AMS-Simons travel grant.  
-          Head to my <a href="research.html">research page</a> to learn about my projects.  
-        </p>
-        <p>
-          <b>Teaching:</b> This fall I am teaching Applied Combinatorics (Math 432) at USC.  
-          Students can find course materials on Brightspace. 
-          To read more about my teaching experience and philosophy, see my <a href="teaching.html">teaching page</a>.
-        </p>
-        <p>
-          <b>Find out more in my <a href="cv.html">cv</a></b>.
-        </p>
-      </section>
-    </main>
-
-    <aside class="image-column" aria-label="Portrait">
-      <div class="image-box">
-        <img src="Images/gagnon.jpeg" alt="A photo of Lucas Gagnon wearing a collared shirt">
-      </div>
-    </aside>
+    <img class="profile-portrait" src="Images/responsive/gagnon-640.webp"
+         srcset="Images/responsive/gagnon-320.webp 320w, Images/responsive/gagnon-640.webp 640w"
+         sizes="(max-width: 620px) 210px, 280px" width="640" height="690"
+         alt="Lucas Gagnon">
+  </section>
+  <div class="home-details">
+    <section class="bubble">
+      <h2>Biography</h2>
+      <p>At USC, my faculty mentor is <a href="https://dornsife.usc.edu/samihassaf/">Sami Assaf</a>. I was previously a postdoctoral visitor at York University with <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>. I completed my Ph.D. in 2022 at the University of Colorado Boulder under <a href="https://euclid.colorado.edu/~thiemn/">Nat Thiem</a> and earned my B.A. at Macalester College.</p>
+      <p>My travel is supported by an AMS-Simons travel grant.</p>
+    </section>
+    <section class="bubble">
+      <h2>Featured paper</h2>
+      <p><a href="{{ '/research.html' | relative_url }}#coxeter-flag-variety">The Coxeter Flag Variety</a></p>
+      <h2>Teaching</h2>
+      {% assign course = site.data.current_course %}
+      <p>{{ course.term }} · {{ course.code }} <a href="{{ '/teaching.html' | relative_url }}#current-course">{{ course.title }}</a></p>
+    </section>
   </div>
-</body>
-</html>
+</main>

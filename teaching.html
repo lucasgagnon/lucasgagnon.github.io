@@ -1,241 +1,71 @@
 ---
 layout: default
 title: Teaching - Lucas Gagnon
+section: teaching
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Teaching - Lucas Gagnon</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .layout main {
-      font-size: 0.9375rem;
-      line-height: 1.5;
-    }
+<main id="main-content" class="layout single-column">
+  <h1 class="page-title">Teaching</h1>
+  {% assign course = site.data.current_course %}
+  <section class="bubble course-block" id="current-course">
+    <h2>{{ course.term }} course</h2>
+    <p><strong>{{ course.code }} · {{ course.title }}</strong></p>
+    <p>Current students can find course materials on <a href="{{ course.brightspace }}">USC Brightspace</a> or printed out in class.</p>
+  </section>
+  <section class="bubble">
+    <h2>Teaching philosophy</h2>
+    <p>
+      I believe that effective math teaching empowers the learner to gain content-specific expertise as well as transferable metacognitive and critical thinking skills.
+      In the classroom I realize this vision with a community-centered approach, using inquiry-based activities, presentations, and focused reflection.
+      <a href="Documents/Gagnon_Teaching_Statement.pdf">Read more in my teaching statement</a>.
+    </p>
+    <p>
+      Past students are welcome to email me for course materials.
+    </p>
+  </section>
 
-    .layout main .page-title {
-      font-size: 1.625rem;
-      font-weight: 700;
-    }
+  <section class="bubble">
+    <h2>Teaching at University of Southern California</h2>
+    <ul>
+      <li><b> Applied Combinatorics</b> – Spring, Fall 2026. A first undergraduate course in combinatorics, following Bona's <em>Introduction to Enumerative and Analytic Combinatorics</em> (Fall 2026) and <em>A Walk Through Combinatorics</em> (Spring 2026).</li>
+      <li><b> Precalculus for Business and Economics</b> – Fall 2025. A tour of algebraic and exponential functions, covering abstract properties, graphing, and interpreting models.</li>
+    </ul>
+  </section>
 
-    .layout main h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
+  <section class="bubble">
+    <h2>Teaching at York University</h2>
+    <ul>
+      <li><b> Advanced Linear Algebra</b> – Spring 2025. An axiomatic treatment of linear algebra for students who have completed a course in matrix-vector methods. Covers abstract vector spaces, linear transformations, coordinates and matrix theory, inner product spaces, and orthogonality.</li>
+      <li><b> Calculus for Life Sciences</b> – Spring 2024. An introduction to differential calculus with an emphasis on applications to biology and medicine. Covers limits, continuity, techniques and applications of differentiation.</li>
+      <li><b> Problems, Conjectures, and Proofs</b> – Spring 2023. Introduces new majors to rigorous mathematical proof and communication using topics from logic, algebra, number theory, and combinatorics.</li>
+    </ul>
+  </section>
 
-    @media (max-width: 620px) {
-      .layout main {
-        font-size: 1rem;
-      }
-    }
-
-    .image-box img {
-      border-color: var(--line);
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    @media (max-width: 620px) {
-      .image-box img {
-        border-radius: 9px;
-      }
-    }
-
-    .image-rail-track {
-      display: contents;
-    }
-
-    @media (min-width: 861px) {
-      .image-column {
-        overflow: hidden;
-        overflow: clip;
-        overflow-anchor: none;
-      }
-
-      .image-rail-track {
-        display: flow-root;
-        will-change: transform;
-      }
-    }
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="site-title" href="index.html">Lucas Gagnon</a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="research.html">Research</a>
-        <a href="teaching.html" aria-current="page">Teaching</a>
-        <a href="cv.html">CV</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="layout">
-    <main>
-      <section class="bubble">
-        <h1 class="page-title">Teaching</h1>
-        <p>
-          I believe that effective math teaching empowers the learner to gain content-specific expertise as well as transferrable metacognitive and critical thinking skills.  
-          In the classroom I realize this vision with a community-centered approach, using inquiry-based activities, presentations, and focused reflection.  
-          <a href="Documents/Gagnon_Teaching_Statement.pdf">Read more in my teaching statement</a>.
-        </p>
-        <p>
-          Current students can find course materials on Brightspace or printed out in class.  Past students are welcome to email me for any materials.
-        </p>
-      </section>
-
-      <section class="bubble">
-        <h2>Teaching at University of Southern California</h2>
+  <section class="bubble">
+    <h2>Teaching at University of Colorado</h2>
+    <ul>
+      <li><b>Assistant Course Coordinator for Multivariable Calculus</b> – AY 2021-22. Coordinated TAs and recitations, improved course curriculum and materials, and miscellaneous administrative responsibilities.</li>
+      <li>
+        <b>Co-seminar in Calculus:</b> Offered through the <a href="https://www.colorado.edu/sasc/">Student Academic Support Center (SASC)</a>.
+        These one-credit seminars, which serve students traditionally underserved in higher education, reinforce core concepts in the primary course, strengthen problem-solving skills, and develop effective study strategies.
         <ul>
-          <li><b> Applied Combinatorics</b> – Spring, Fall 2026. A first undergraduate course in combinatorics, following Bona's <em>Introduction to Enumerative and Analytic Combinatorics</em> (Fall 2026) and <em>A Walk Through Combinatorics</em> (Spring 2026).</li>
-          <li><b> Precalculus for Business and Economics</b> – Fall 2025. A tour of algebraic and exponential functions, covering abstract properties, graphing, and interpreting models.</li>
+          <li>Multivariable Calculus – Fall 2020, Spring 2021</li>
+          <li>Calculus II – Spring 2020</li>
         </ul>
-      </section>
-
-      <section class="bubble">
-        <h2>Teaching at York University</h2>
+      </li>
+      <li>
+        <b>Calculus 1:</b> Covers limits, continuity, techniques and applications of differentiation, the concept of integration, and the fundamental theorem of calculus.
         <ul>
-          <li><b> Advanced Linear Algebra</b> – Spring 2025. An axiomatic treatment of linear algebra for students who have completed a course in matrix-vector methods. Covers abstract vector spaces, linear transformations, coordinates and matrix theory, inner product spaces, and orthogonality.</li>
-          <li><b> Calculus for Life Sciences</b> – Spring 2024. An introduction to differential calculus with an emphasis on applications to biology and medicine. Covers limits, continuity, techniques and applications of differentiation.</li>
-          <li><b> Problems, Conjectures, and Proofs</b> – Spring 2023. Introduces new majors to rigorous mathematical proof and communication using topics from logic, algebra, number theory, and combinatorics.</li>
+          <li>Instructor of record – Spring 2019</li>
+          <li>Recitation/teaching assistant – Fall 2017</li>
         </ul>
-      </section>
-
-      <section class="bubble">
-        <h2>Teaching at University of Colorado</h2>
+      </li>
+      <li>
+        <b>Calculus 2:</b> Covers techniques and applications of integration, sequences, series, Taylor series, separable differential equations, and Calculus with parametric and polar equations.
         <ul>
-          <li><b>Assistant Course Coordiantor for Multivariable Calculus</b> – AY 2021-22. Coordinated TAs and recitations, improved course curriculum and materials, and miscellaneous administrative responsiblities.</li>
-          <li>
-            <b>Co-seminar in Calculus:</b> Offered through the <a href="https://www.colorado.edu/sasc/">Student Academic Support Center (SASC)</a>. 
-            These one-credit seminars, which serve for students traditionally underserved in higher education, reinforce core concepts in the primary course, strengthen problem-solving skills, and develop effective study strategies. 
-            <ul>
-              <li>Multivariable Calculus – Fall 2020, Spring 2021</li>
-              <li>Calculus II – Spring 2020</li>
-            </ul>
-          </li>
-          <li>
-            <b>Calculus 1:</b> Covers limits, continuity, techniques and applications of differentiation, the concept of integration, and the fundamental theorem of calculus.
-            <ul>
-              <li>Instructor of record – Spring 2019</li>
-              <li>Recitation/teaching assistant – Fall 2017</li>
-            </ul>
-          </li>
-          <li>
-            <b>Calculus 2:</b> Covers techniques and applications of integration, sequences, series, Taylor series, separable differential equations, and Calculus with parametric and polar equations.
-            <ul>
-              <li>Instructor of record – Spring 2019, Fall 2019</li>
-              <li>Recitation/teaching assistant – Spring 2018</li>
-            </ul>
-          </li>
+          <li>Instructor of record – Spring 2019, Fall 2019</li>
+          <li>Recitation/teaching assistant – Spring 2018</li>
         </ul>
-      </section>
-    </main>
-<!--
-    <aside class="image-column" aria-label="Teaching photographs">
-      <div class="image-rail-track">
-        <div class="image-box"><img src="images/teaching1.jpg" alt="Teaching photograph 1" loading="lazy"></div>
-        <div class="image-box"><img src="images/teaching2.jpg" alt="Teaching photograph 2" loading="lazy"></div>
-      </div>
-    </aside>
-  </div>
-  -->
-
-  <script>
-    (() => {
-      const main = document.querySelector(".layout main");
-      const rail = document.querySelector(".image-column");
-      const track = rail?.querySelector(".image-rail-track");
-      const desktop = window.matchMedia("(min-width: 861px)");
-
-      if (!main || !rail || !track) return;
-
-      let frameRequested = false;
-      let needsMeasure = true;
-      let scrollStart = 0;
-      let mainTravel = 0;
-      let imageTravel = 0;
-      let lastOffset = null;
-
-      const measure = () => {
-        const mainRect = main.getBoundingClientRect();
-        const railHeight = rail.getBoundingClientRect().height;
-        const imageHeight = track.getBoundingClientRect().height;
-        const stickyTop = parseFloat(window.getComputedStyle(rail).top) || 0;
-        const mainTop = mainRect.top + window.scrollY;
-        const pageEnd = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-
-        scrollStart = Math.max(0, mainTop - stickyTop);
-        const scrollEnd = Math.min(pageEnd, mainTop + mainRect.height - stickyTop - railHeight);
-        mainTravel = Math.max(0, scrollEnd - scrollStart);
-        imageTravel = Math.max(0, imageHeight - railHeight);
-        needsMeasure = false;
-      };
-
-      const renderRail = () => {
-        frameRequested = false;
-
-        if (!desktop.matches) {
-          track.style.removeProperty("transform");
-          lastOffset = null;
-          return;
-        }
-
-        // Measure only when the layout changes, never on ordinary scroll frames.
-        if (needsMeasure) measure();
-        const progress = mainTravel > 0
-          ? Math.min(1, Math.max(0, (window.scrollY - scrollStart) / mainTravel))
-          : 0;
-        const offset = progress * imageTravel;
-
-        if (offset !== lastOffset) {
-          // Direct, fractional-pixel movement follows the page without easing lag.
-          track.style.transform = `translate3d(0, ${-offset}px, 0)`;
-          lastOffset = offset;
-        }
-      };
-
-      const requestRender = () => {
-        if (frameRequested) return;
-        frameRequested = true;
-        window.requestAnimationFrame(renderRail);
-      };
-
-      const invalidate = () => {
-        needsMeasure = true;
-        requestRender();
-      };
-
-      const images = track.querySelectorAll("img");
-      const prepareImages = () => {
-        // Load the whole desktop rail before its final height is measured.
-        if (desktop.matches) images.forEach((image) => { image.loading = "eager"; });
-        invalidate();
-      };
-
-      images.forEach((image) => {
-        image.addEventListener("load", invalidate);
-        image.addEventListener("error", invalidate);
-      });
-      window.addEventListener("scroll", requestRender, { passive: true });
-      window.addEventListener("resize", invalidate);
-      window.addEventListener("load", invalidate);
-      window.addEventListener("pageshow", invalidate);
-      desktop.addEventListener("change", prepareImages);
-
-      if ("ResizeObserver" in window) {
-        const observer = new ResizeObserver(invalidate);
-        observer.observe(main);
-        observer.observe(rail);
-        observer.observe(track);
-      }
-      if (document.fonts) document.fonts.ready.then(invalidate);
-
-      prepareImages();
-    })();
-  </script>
-</body>
-</html>
+      </li>
+    </ul>
+  </section>
+</main>
