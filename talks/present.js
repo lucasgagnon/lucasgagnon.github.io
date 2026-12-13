@@ -24,6 +24,67 @@
     noticeTimer = setTimeout(() => { id('notice').hidden = true; }, 3500);
   }
 
+  // Start after the first frame. The worker saves compressed files on disk,
+  // independently of the small set of decoded slides kept in memory here.
+  function setupOffline() {
+    if (location.protocol === 'file:') return;
+    const status = id('offline'), label = id('offlineLabel'), retry = id('retryOffline');
+    const workerURL = new URL('sw.js', location.href).href;
+    const workers = navigator.serviceWorker;
+    let timer;
+    function show(state, text, hint) {
+      clearTimeout(timer);
+      status.hidden = false;
+      status.dataset.state = state;
+      status.title = hint;
+      status.setAttribute('aria-busy', String(state === 'saving'));
+      label.textContent = text;
+      retry.hidden = state !== 'error';
+      if (state === 'saving') timer = setTimeout(failed, 45000);
+    }
+    function failed() {
+      show('error', '', 'Could not save the full talk. Check your connection and available storage.');
+    }
+    if (!workers || !window.isSecureContext) {
+      show('unsupported', 'Online only', 'This browser cannot save the talk for offline use.');
+      return;
+    }
+    function save() {
+      show('saving', 'Saving offline…', 'Saving all slides, previews and animations in this browser.');
+      try {
+        if (workers.controller?.scriptURL === workerURL) {
+          workers.controller.postMessage({type:'save-talk', width:resolution});
+        } else {
+          // The first activation claims this already-open page and fires controllerchange.
+          workers.register(workerURL, {updateViaCache:'none'}).catch(failed);
+        }
+      } catch { failed(); }
+    }
+    workers.addEventListener('message', event => {
+      if (event.source !== workers.controller || event.data?.type !== 'talk-offline') return;
+      const {state, percent} = event.data;
+      if (state === 'ready') {
+        show('ready', 'Ready offline', 'All slides and animations are saved in this browser.');
+      } else if (state === 'saving') {
+        show('saving', 'Saving ' + percent + '%', 'Saving all slide sizes for offline use.');
+      } else if (state === 'error') failed();
+    });
+    workers.addEventListener('controllerchange', save);
+    retry.addEventListener('click', () => { focusSlide(); save(); });
+    window.addEventListener('online', () => { if (status.dataset.state !== 'ready') save(); });
+    window.addEventListener('pageshow', e => { if (e.persisted) save(); });
+    save();
+  }
+
+  // The source images contain the original headings. Render the revised titles
+  // at the same scale on the slide and its thumbnail, using the accessible label.
+  function addFormulaTitle(container, title) {
+    if (!/^Formula \d+:/.test(title)) return;
+    const heading = id('formulaTitle').content.cloneNode(true);
+    heading.querySelector('text').textContent = title;
+    container.append(heading);
+  }
+
   // Loading happens in the background. The old frame stays in place until the next
   // one is decoded. Only the current slide and its neighbors are kept in memory.
   function prepare(n, width) {
@@ -91,12 +152,15 @@
       }
     }
     if (ticket !== requested) return;
+    const firstFrame = current === 0;
     art.replaceChildren(bitmap);
+    addFormulaTitle(art, slideInfo[n-1][0]);
     if (current !== n) {
       mountFigure(n,arriveComplete);
       mark(n);
     }
     warm(n);
+    if (firstFrame) requestAnimationFrame(setupOffline);
   }
 
   // Freeze the 16:9 slide. The original coordinate plane and the rendered art
@@ -220,6 +284,7 @@
         number.textContent = String(i+1).padStart(2,'0');
         caption.append(number,title);
         tile.append(thumb,caption);
+        addFormulaTitle(tile, title);
         tile.title = title;
         tile.className = 'thumb';
         tile.setAttribute('aria-label','Slide '+(i+1)+'. '+title);

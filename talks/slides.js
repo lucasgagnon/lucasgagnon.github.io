@@ -37,11 +37,11 @@ const slideInfo = [
     "Demazure–Lusztig and Cherednik–Dunkl operators. The leading coefficient and eigenvalue conditions characterize the nonsymmetric polynomials."
   ],
   [
-    "Creation by intertwiners",
+    "Formula 1: Creation by intertwiners",
     "The creation formula starts with 1 at weight zero. The example constructs the polynomial indexed by (1, −1)."
   ],
   [
-    "The alcove walk formula",
+    "Formula 2: The alcove walk formula",
     "Each intertwiner splits into a crossing and a fold. The choice of sign depends on the length change."
   ],
   [
@@ -73,7 +73,7 @@ const slideInfo = [
     "The two tableaux differ in box (4, 2). The left tableau meets the condition and the right one violates it."
   ],
   [
-    "Answer to Q2: The compression formula",
+    "Formula 3: compression formula",
     "The theorem sums compression weights over compression tableaux. Each section of length k contributes k plus one choices in place of two to the k."
   ],
   [
