@@ -25,16 +25,16 @@ const slideInfo = [
     "The symmetric, nonsymmetric and relative families are Laurent polynomials. The problem is to find a combinatorial formula for Koornwinder polynomials."
   ],
   [
+    "The affine Weyl group of type CCₙ",
+    "The finite group acts by signed permutations. The affine reflection can move the zero weight. The generators s₂, s₄ and s₀ act on the diagram for (0, −2, 5, 4)."
+  ],
+  [
     "Demazure–Lusztig operators",
     "The Hecke relations appear next to the corresponding Weyl group relations, above the multiplication rule for T w times T i."
   ],
   [
     "Defining Koornwinder polynomials.",
     "Demazure–Lusztig and Cherednik–Dunkl operators. The leading coefficient and eigenvalue conditions characterize the nonsymmetric polynomials."
-  ],
-  [
-    "The affine Weyl group of type CCₙ",
-    "The finite group acts by signed permutations. The affine reflection can move the zero weight. The generators s₂, s₄ and s₀ act on the diagram for (0, −2, 5, 4)."
   ],
   [
     "Creation by intertwiners",
