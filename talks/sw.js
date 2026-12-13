@@ -1,11 +1,11 @@
 'use strict';
 
-// The directory owns just its listing and its preview. Each presentation
-// registers its own worker under its own folder.
+// Cache only the listing, its styles and the title previews here.
 const root = self.registration.scope;
 const index = new URL('index.html', root).href;
 const assets = [index, new URL('../style.css', root).href,
-  new URL('koornwinder/slides/01-1280.webp', root).href];
+  new URL('koornwinder/slides/01-1280.webp', root).href,
+  new URL('double-forest/title.png', root).href];
 const directory = 'talks-directory-v1';
 
 self.addEventListener('install', event => {
