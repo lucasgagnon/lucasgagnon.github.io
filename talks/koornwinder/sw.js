@@ -3,7 +3,7 @@ importScripts('slides.js');
 
 // Bump the release when publishing new slide artwork or presentation code.
 const prefix = 'koornwinder-talk-';
-const release = prefix + 'v2';
+const release = prefix + 'v3';
 const scope = self.registration.scope;
 const sizes = [1280, 1920, 2560, 3840, 'preview'];
 const page = new URL('index.html', scope).href;
