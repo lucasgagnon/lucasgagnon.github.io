@@ -29,31 +29,47 @@
   function setupOffline() {
     if (location.protocol === 'file:') return;
     const status = id('offline'), label = id('offlineLabel'), retry = id('retryOffline');
+    const remove = id('removeDownload'), preference = 'koornwinder:disable-download';
     const workerURL = new URL('sw.js', location.href).href;
     const workers = navigator.serviceWorker;
-    let timer;
+    let timer, disabled = false, removing = false;
+    try { disabled = localStorage.getItem(preference) === 'yes'; } catch {}
+    function optOut(value) {
+      disabled = value;
+      try {
+        if (value) localStorage.setItem(preference, 'yes');
+        else localStorage.removeItem(preference);
+      } catch { /* Private browsing may allow only a per-tab choice. */ }
+    }
     function show(state, text, hint) {
       clearTimeout(timer);
       status.hidden = false;
       status.dataset.state = state;
       status.title = hint;
-      status.setAttribute('aria-busy', String(state === 'saving'));
+      status.setAttribute('aria-busy', String(state === 'saving' || state === 'removing'));
       label.textContent = text;
-      retry.hidden = state !== 'error';
+      retry.hidden = state !== 'error' && state !== 'removed';
+      retry.textContent = state === 'removed' ? 'Save offline' : 'Retry offline save';
+      remove.hidden = !['ready', 'saving', 'error', 'remove-error'].includes(state);
       if (state === 'saving') timer = setTimeout(failed, 45000);
     }
     function failed() {
-      show('error', '', 'Could not save the full talk. Check your connection and available storage.');
+      if (!disabled) show('error', '', 'Could not save the full talk. Check your connection and available storage.');
+    }
+    function onlineOnly() {
+      show('removed', 'Online only', 'Automatic downloads are off in this browser.');
     }
     if (!workers || !window.isSecureContext) {
       show('unsupported', 'Online only', 'This browser cannot save the talk for offline use.');
       return;
     }
     function save() {
+      if (removing) return;
+      if (disabled) { onlineOnly(); return; }
       show('saving', 'Saving offline…', 'Saving all slides, previews and animations in this browser.');
       try {
         if (workers.controller?.scriptURL === workerURL) {
-          workers.controller.postMessage({type:'save-talk', width:resolution});
+          workers.controller.postMessage({type:'save-talk', width:resolution, enabled:true});
         } else {
           // The first activation claims this already-open page and fires controllerchange.
           workers.register(workerURL, {updateViaCache:'none'}).catch(failed);
@@ -61,7 +77,7 @@
       } catch { failed(); }
     }
     workers.addEventListener('message', event => {
-      if (event.source !== workers.controller || event.data?.type !== 'talk-offline') return;
+      if (disabled || event.source !== workers.controller || event.data?.type !== 'talk-offline') return;
       const {state, percent} = event.data;
       if (state === 'ready') {
         show('ready', 'Ready offline', 'All slides and animations are saved in this browser.');
@@ -69,10 +85,49 @@
         show('saving', 'Saving ' + percent + '%', 'Saving all slide sizes for offline use.');
       } else if (state === 'error') failed();
     });
+    // Let the worker stop in-flight downloads before deleting the files. An
+    // older or unresponsive worker must not prevent removal of its saved copy.
+    function stopSaving() {
+      if (workers.controller?.scriptURL !== workerURL) return;
+      return new Promise(resolve => {
+        const channel = new MessageChannel();
+        function done() { clearTimeout(timeout); channel.port1.close(); resolve(); }
+        const timeout = setTimeout(done, 1500);
+        channel.port1.onmessage = done;
+        try { workers.controller.postMessage({type:'cancel-save'}, [channel.port2]); }
+        catch { done(); }
+      });
+    }
+    remove.addEventListener('click', async () => {
+      focusSlide();
+      removing = true;
+      optOut(true);
+      show('removing', 'Removing…', 'Removing the saved talk from this browser.');
+      try {
+        await stopSaving();
+        for (const name of await caches.keys()) {
+          if (name.startsWith('koornwinder-talk-')) await caches.delete(name);
+        }
+        onlineOnly();
+        tell('Download removed. You can save the talk again when online.');
+      } catch {
+        show('remove-error', 'Could not remove', 'Try removing the download again.');
+      } finally { removing = false; }
+    });
+    window.addEventListener('storage', event => {
+      if (event.key !== preference) return;
+      disabled = event.newValue === 'yes';
+      save();
+    });
     workers.addEventListener('controllerchange', save);
-    retry.addEventListener('click', () => { focusSlide(); save(); });
-    window.addEventListener('online', () => { if (status.dataset.state !== 'ready') save(); });
+    retry.addEventListener('click', () => { focusSlide(); optOut(false); save(); });
+    window.addEventListener('online', () => { if (!disabled && status.dataset.state !== 'ready') save(); });
     window.addEventListener('pageshow', e => { if (e.persisted) save(); });
+    // Explicitly check even if this tab is already controlled. New workers
+    // claim the page without closing or reloading a presentation in progress.
+    if (workers.controller?.scriptURL === workerURL && navigator.onLine) {
+      workers.getRegistration().then(reg => reg?.update()).catch(() => {});
+    }
     save();
   }
 
