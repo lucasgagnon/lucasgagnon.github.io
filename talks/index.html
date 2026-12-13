@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10191d">
+<meta name="author" content="Lucas Gagnon">
+<title>Formulas for Koornwinder polynomials — Lucas Gagnon</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300675E'/%3E%3Cpath fill='%23FBFAF6' d='M7 7h5v8l8-8h6l-9 9 9 9h-7l-7-8v8H7z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="present.css">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><rect x="14" y="14" width="6.5" height="6.5" rx="1"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="keys" viewBox="0 0 24 24"><rect x="1.5" y="4.8" width="21" height="14.4" rx="2.3"/><path d="M5 9h.2m3.3 0h.2m3.2 0h.2m3.2 0h.2m3.3 0h.2M5 12.3h.2m3.3 0h.2m3.2 0h.2m3.2 0h.2m3.3 0h.2M8.4 15.5h7.2"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="contract" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+<main id="space" aria-label="Formulas for Koornwinder polynomials" tabindex="-1">
+  <section id="stage" aria-roledescription="slide" aria-label="Slide 1">
+    <div id="art"></div>
+    <div id="layer">
+      <a id="paper" href="https://arxiv.org/abs/2608.02810" aria-label="Open arXiv paper 2608.02810 in a new tab" title="arXiv:2608.02810" target="_blank" rel="noopener noreferrer" hidden></a>
+      <div id="figure"></div>
+    </div>
+  </section>
+</main>
+<p class="sr" id="announce" role="status" aria-atomic="true"></p>
+<nav id="bar" aria-label="Presentation controls">
+  <div class="side start">
+    <button id="overviewButton" aria-label="All slides" title="All slides (G)" aria-haspopup="dialog">
+      <svg aria-hidden="true"><use href="#grid"/></svg><span class="wide">All slides</span>
+    </button>
+    <button id="restart" aria-label="Reset animation" title="Reset animation (R)" hidden>
+      <svg aria-hidden="true"><use href="#reset"/></svg><span class="wide">Reset</span>
+    </button>
+  </div>
+  <div class="pager">
+    <button id="previous" aria-label="Previous step or slide" title="Previous step or slide (←)"><svg aria-hidden="true"><use href="#left"/></svg></button>
+    <span id="counter" aria-hidden="true"><strong id="num">1</strong><span class="slash">/</span>22</span>
+    <button id="nextStep" aria-label="Next step or slide" title="Next step or slide (→)"><svg aria-hidden="true"><use href="#right"/></svg></button>
+  </div>
+  <div class="side end">
+    <button id="showKeys" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#keys"/></svg></button>
+    <button id="present" title="Present fullscreen (F)" aria-label="Present fullscreen">
+      <svg aria-hidden="true"><use href="#expand"/></svg><span>Present</span>
+    </button>
+  </div>
+</nav>
+<dialog id="overview" aria-labelledby="overviewTitle">
+  <header><h2 id="overviewTitle">All slides</h2><button aria-label="Close all slides" data-close><svg aria-hidden="true"><use href="#close"/></svg></button></header>
+  <div id="thumbs"></div>
+</dialog>
+<dialog id="shortcuts" aria-labelledby="shortcutTitle">
+  <header><h2 id="shortcutTitle">Presentation controls</h2><button aria-label="Close keyboard shortcuts" data-close><svg aria-hidden="true"><use href="#close"/></svg></button></header>
+  <dl>
+    <div><dt>Next step or slide</dt><dd><kbd>→</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd></dd></div>
+    <div><dt>Previous step or slide</dt><dd><kbd>←</kbd> <kbd>PgUp</kbd></dd></div>
+    <div><dt>Skip to the next or previous slide</dt><dd><kbd>Shift</kbd> + <kbd>→</kbd> <kbd>←</kbd></dd></div>
+    <div><dt>First or last slide</dt><dd><kbd>Home</kbd> <kbd>End</kbd></dd></div>
+    <div><dt>Reset this animation</dt><dd><kbd>R</kbd></dd></div>
+    <div><dt>All slides</dt><dd><kbd>G</kbd></dd></div>
+    <div><dt>Enter or exit fullscreen</dt><dd><kbd>F</kbd></dd></div>
+    <div><dt>Show or hide the controls</dt><dd><kbd>C</kbd></dd></div>
+    <div><dt>Blank the screen or resume</dt><dd><kbd>B</kbd></dd></div>
+    <div><dt>Show or hide shortcuts</dt><dd><kbd>?</kbd></dd></div>
+  </dl>
+  <p>Click the slide to advance, or swipe left or right. On slides 10, 13 and 16, you can also use the diagram controls.</p>
+  <p>In fullscreen, move to the bottom edge or tap the bottom margin to bring back the controls.</p>
+</dialog>
+<p id="notice" role="status" hidden></p>
+<div id="blackout" aria-label="Black screen. Click or press a key to resume." hidden></div>
+<noscript>Enable JavaScript in your browser to present the slides and animations.</noscript>
+<script src="slides.js"></script>
+<script src="animations.js"></script>
+<script src="present.js"></script>
+</body>
+</html>
