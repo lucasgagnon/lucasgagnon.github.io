@@ -107,6 +107,33 @@
   <script>
     if (location.protocol !== 'file:' && 'serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'}).catch(() => {});
+      // Update the old cache-first worker before a returning visitor opens
+      // the slides. Never install a presentation or start a download here.
+      if (navigator.onLine) {
+        const deck = new URL('koornwinder/', location.href).href;
+        const check = navigator.serviceWorker.getRegistration(deck).then(async reg => {
+          if (reg?.scope !== deck) return;
+          await reg.update();
+          const worker = reg.installing || reg.waiting || reg.active;
+          if (worker && !['activated', 'redundant'].includes(worker.state)) {
+            await new Promise(resolve => worker.addEventListener('statechange', () => {
+              if (['activated', 'redundant'].includes(worker.state)) resolve();
+            }));
+          }
+        }).catch(() => {});
+        // If the visitor clicks immediately, give the update a short head start.
+        // A slow connection must never block access to the offline slides.
+        const openSlides = event => {
+          if (!navigator.onLine || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          Promise.race([check, new Promise(resolve => setTimeout(resolve, 3000))])
+            .then(() => location.assign(deck));
+        };
+        for (const link of document.querySelectorAll('a[href="koornwinder/"]')) {
+          link.addEventListener('click', openSlides);
+          check.then(() => link.removeEventListener('click', openSlides));
+        }
+      }
     }
   </script>
 </body>
