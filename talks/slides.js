@@ -9,10 +9,6 @@ const slideInfo = [
     "The symmetric Macdonald polynomial is characterized by triangularity and orthogonality. The modified basis is shown below."
   ],
   [
-    "Specializations of P",
-    "A diagram of the q and t specializations. The inset at (1, 1) shows the Jack limits, including the real and quaternionic zonal polynomials and Schur functions."
-  ],
-  [
     "The BEST formula (for Pλ?)",
     "Macdonald’s tableau formula in box form, followed by the example P indexed by (2)."
   ],
@@ -87,6 +83,10 @@ const slideInfo = [
   [
     "Thank you!",
     ""
+  ],
+  [
+    "Compression still leaves an exponential sum",
+    "The 15 boxes of the shape (−3, −3, −3, −3, −1, −1, −1) show around-the-end sections in blue and across-the-gap sections in rust. Compression reduces the number of summands from 2.23 × 10⁴³ to 9.13 × 10³¹, a factor of about 244 billion. Each extra copy of column −2 multiplies the compressed count by 2²⁸."
   ]
 ];
 
