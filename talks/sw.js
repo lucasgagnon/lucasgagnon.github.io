@@ -1,12 +1,12 @@
 'use strict';
 
-// Cache the listing, shared styles, the site icon, and title previews.
+// Cache the listing, shared styles, the site icon, and slide previews.
 const root = self.registration.scope;
 const index = new URL('index.html', root).href;
 const assets = [index, new URL('../style.css', root).href,
   new URL('../favicon.svg', root).href,
-  new URL('koornwinder/slides/01-1280.webp', root).href,
-  new URL('double-forest/title.png', root).href];
+  new URL('koornwinder/slides/12-1280.webp', root).href,
+  new URL('double-forest/preview.jpg', root).href];
 const directory = 'talks-directory-v1';
 
 self.addEventListener('install', event => {
