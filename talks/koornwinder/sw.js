@@ -7,8 +7,9 @@ const release = prefix + 'v4';
 const scope = self.registration.scope;
 const sizes = [1280, 1920, 2560, 3840, 'preview'];
 const page = new URL('index.html', scope).href;
-const shell = ['index.html', 'present.css', 'slides.js', 'animations.js', 'present.js']
-  .map(name => new URL(name, scope).href);
+const shell = [
+  'index.html', 'present.css', 'slides.js', 'animations.js', 'present.js', '../../favicon.svg'
+].map(name => new URL(name, scope).href);
 function images(width) {
   return slideInfo.map((_, i) => new URL(slideSource(i+1, width), scope).href);
 }
@@ -25,8 +26,10 @@ async function previousCopies() {
 
 function valid(response, url) {
   const type = response.headers.get('Content-Type') || '';
-  const expected = url.endsWith('.webp') ? 'image/webp' : url.endsWith('.js') ? 'javascript'
-    : url.endsWith('.css') ? 'text/css' : 'text/html';
+  const expected = url.endsWith('.webp') ? 'image/webp'
+    : url.endsWith('.js') ? 'javascript'
+    : url.endsWith('.css') ? 'text/css'
+    : url.endsWith('.svg') ? 'image/svg+xml' : 'text/html';
   return response.status === 200 && type.includes(expected);
 }
 

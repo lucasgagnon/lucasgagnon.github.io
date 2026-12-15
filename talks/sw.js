@@ -1,9 +1,10 @@
 'use strict';
 
-// Cache only the listing, its styles and the title previews here.
+// Cache the listing, shared styles, the site icon, and title previews.
 const root = self.registration.scope;
 const index = new URL('index.html', root).href;
 const assets = [index, new URL('../style.css', root).href,
+  new URL('../favicon.svg', root).href,
   new URL('koornwinder/slides/01-1280.webp', root).href,
   new URL('double-forest/title.png', root).href];
 const directory = 'talks-directory-v1';
