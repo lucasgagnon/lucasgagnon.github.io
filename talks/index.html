@@ -47,16 +47,19 @@
       font-weight: 700;
     }
     .slides:hover { background: #466a69; color: white; }
+    /* Scale every thumbnail together and keep widescreen slides fully visible. */
     .preview img {
       display: block;
-      width: 100%;
+      width: 75%;
       height: auto;
+      margin-inline: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background-color: #fbfaf6;
       border: 1px solid var(--line);
       border-radius: 7px;
       box-shadow: var(--shadow);
     }
-    /* Match the height of the 16:9 preview without cropping 4:3 slides. */
-    .preview-4x3 img { width: 75%; margin-inline: auto; }
     .preview:hover img { border-color: var(--sage-dark); }
     @media (max-width: 365px) {
       .site-nav a { font-size: .9rem; padding-inline: .42rem; }
@@ -121,7 +124,7 @@
               <span><a href="https://arxiv.org/abs/2504.15234" aria-label="Part 1, Equivariant quasisymmetry and noncrossing partitions on arXiv">Part 1</a> and <a href="https://arxiv.org/abs/2508.12171" aria-label="Part 2, The quasisymmetric flag variety on arXiv">Part 2</a> on Arxiv</span>
             </div>
           </div>
-          <a class="preview preview-4x3" href="double-forest/" tabindex="-1" aria-label="Open the double forest slides">
+          <a class="preview" href="double-forest/" tabindex="-1" aria-label="Open the double forest slides">
             <img src="double-forest/preview.svg" width="1024" height="768" alt="Two ways to trim an indexed forest">
           </a>
         </li>
@@ -139,7 +142,7 @@
               <span><a href="https://arxiv.org/abs/2211.05960" aria-label="Part 1, A GL-compatible Hopf algebra of unitriangular class functions on arXiv">Part 1</a> and <a href="https://arxiv.org/abs/2211.06981" aria-label="Part 2, A unipotent realization of the chromatic quasisymmetric function on arXiv">Part 2</a> on Arxiv</span>
             </div>
           </div>
-          <a class="preview preview-4x3" href="chromatic-quasisymmetric/" tabindex="-1" aria-label="Open the chromatic quasisymmetric function slides">
+          <a class="preview" href="chromatic-quasisymmetric/" tabindex="-1" aria-label="Open the chromatic quasisymmetric function slides">
             <img src="chromatic-quasisymmetric/preview.svg" width="1024" height="768" alt="Colorings of a three-vertex path and their contributions to the chromatic quasisymmetric function">
           </a>
         </li>
