@@ -25,6 +25,17 @@ title: Lucas Gagnon
       font-weight: 700;
     }
 
+    @media (min-width: 621px) {
+      .layout main {
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+
+      .layout main .bubble p {
+        max-width: 65ch;
+      }
+    }
+
     @media (max-width: 620px) {
       .layout main {
         font-size: 1rem;
@@ -51,24 +62,26 @@ title: Lucas Gagnon
   </header>
 
   <div class="layout">
-    <main>
+    <main id="main-content" tabindex="-1">
       <section class="bubble">
-        <h1 class="page-title">Welcome</h1>
+        <h1 class="visually-hidden">Lucas Gagnon</h1>
         <p>
-          <b>Mathematical Biography:</b> I am an RTPC (non-tenure track/postdoc) Assistant Professor at the University of Southern California. 
-          My faculty mentor is <a href="https://dornsife.usc.edu/samihassaf/">Sami Assaf</a>.  
-          Previously, I was a postdoctoral visitor at York University with <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>.  
-          I completed my Ph.D. in 2022 at the University of Colorado Boulder under the supervision of <a href="http://euclid.colorado.edu/~thiemn/">Nat Thiem</a>.  
-          Earlier still, I earned my Bachelor of Arts from Macalester College.
+          I’m an RTPC (non-tenure track/postdoc) Assistant Professor of Mathematics at the University of Southern California.
+          My research is in algebraic combinatorics and combinatorial representation theory.
         </p>
         <p>
-          <b>Research:</b>  I work in algebraic combinatorics and combinatorial representation theory.  
+          My faculty mentor at USC is <a href="https://dornsife.usc.edu/samihassaf/">Sami Assaf</a>.
+          Before joining USC, I was a postdoctoral visitor at York University with <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>.
+          I earned my Ph.D. at the University of Colorado Boulder in 2022 under the supervision of <a href="https://euclid.colorado.edu/~thiemn/">Nat Thiem</a>, and my B.A. at Macalester College.
+        </p>
+        <p>
+          <b>Research:</b>
           My travel is supported by an AMS-Simons travel grant.  
           Head to my <a href="research.html">research page</a> to learn about my projects.  
         </p>
         <p>
-          <b>Teaching:</b> This fall I am teaching Applied Combinatorics (Math 432) at USC.  
-          Students can find course materials on Brightspace. 
+          <b>Teaching:</b> In Fall 2026 I am teaching Applied Combinatorics (Math 432) at USC.
+          Students can find course materials on <a href="https://brightspace.usc.edu/">USC Brightspace</a>.
           To read more about my teaching experience and philosophy, see my <a href="teaching.html">teaching page</a>.
         </p>
         <p>
@@ -79,7 +92,10 @@ title: Lucas Gagnon
 
     <aside class="image-column" aria-label="Portrait">
       <div class="image-box">
-        <img src="Images/gagnon.jpeg" alt="A photo of Lucas Gagnon wearing a collared shirt">
+        <img src="Images/responsive/gagnon-640.webp"
+             srcset="Images/responsive/gagnon-320.webp 320w, Images/responsive/gagnon-640.webp 640w"
+             sizes="(max-width: 620px) calc(100vw - 1rem), (max-width: 860px) calc((100vw - 4rem) / 2), 320px"
+             width="640" height="690" alt="A photo of Lucas Gagnon wearing a collared shirt">
       </div>
     </aside>
   </div>

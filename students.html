@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Students - Lucas Gagnon</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    .students-layout {
+      padding-block: 1.5rem 2rem;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .students-layout .bubble {
+      padding-block: 1.5rem;
+    }
+
+    .students-layout .page-title {
+      font-size: 1.625rem;
+    }
+
+    .students-layout h2 {
+      font-size: 1.25rem;
+    }
+
+    .students-layout p {
+      margin-bottom: 0.85rem;
+    }
+
+    .students-layout .students-advice {
+      padding-inline: 1.25rem;
+    }
+
+    .recommendation-form-link {
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      padding: 0.6rem 0.85rem;
+      background: var(--page);
+      border: 1px dashed var(--line);
+      border-radius: 7px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .recommendation-form-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (min-width: 621px) {
+      #student-research {
+        scroll-margin-top: calc(var(--header-height) + 1rem);
+      }
+    }
+
+    @media (min-width: 861px) {
+      .students-layout {
+        grid-template-columns: minmax(0, 820px) minmax(240px, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .students-layout {
+        padding-block: 1rem 1.5rem;
+        line-height: 1.5;
+      }
+
+      .students-layout main {
+        gap: 1rem;
+      }
+
+      .students-layout .bubble {
+        padding-block: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-title" href="index.html">Lucas Gagnon</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="cv.html">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout students-layout">
+    <main id="main-content" tabindex="-1">
+      <div class="bubble">
+        <h1 class="page-title">For Students</h1>
+        <p>
+          If you’re in one of my current course at USC, course materials are posted on
+          <a href="https://brightspace.usc.edu/">USC Brightspace</a>.
+          For materials from a course you took with me in the past, contact me.
+        </p>
+      </div>
+
+      <section class="bubble" aria-labelledby="student-research">
+        <h2 id="student-research" tabindex="-1">Student research projects</h2>
+        <p>
+          If you’re looking for an undergraduate research project, start with what you’ve enjoyed in your math courses.
+          The projects I supervise are generally in algebra or combinatorics and often involve permutations, linear algebra, or polynomials.
+          I often ask students to start by computing many examples and looking for patterns they’d like to understand or extend.
+        </p>
+        <p>
+          If you’d like to talk about a possible project, get in touch and tell me a little about your coursework and goals.
+          If you haven’t taken a class with me, please include the name of at least one professor who can tell me a bit about you as a mathematician.
+        </p>
+      </section>
+
+      <section class="bubble" aria-labelledby="recommendation-letters">
+        <h2 id="recommendation-letters">Recommendation letters</h2>
+        <p>
+          If you’re thinking of asking me for a recommendation letter, consider how you did in my course(s) or projects.
+          Think about the work I saw firsthand, such as a presentation you gave, an argument you developed, or a question you pursued independently. 
+          Could I tell a reader about that work and convince them that you are a particularly qualitied applicant?
+        </p>
+        <p>
+          If you decide to ask me for a letter, please do so at least four weeks before your earliest deadline.
+          Once I’ve agreed to write, you can list me as a recommender in your application portal. Let me know if a deadline changes.
+        </p>
+        <p>
+          The request form collects the information and documents I’ll need for your letter.
+          <strong>Before submitting the form, please ask me in person or by email and wait until I’ve agreed to write.</strong>
+        </p>
+        <a class="recommendation-form-link"
+           href="https://docs.google.com/forms/d/e/1FAIpQLSfotHTiaUknuslyuZGrTUmSO6b0w2LW_DrYjWjsVCUHO1Hoow/viewform?usp=dialog">
+          Recommendation letter request form
+        </a>
+      </section>
+    </main>
+
+    <aside class="bubble students-advice" aria-labelledby="math-advice">
+      <h2 id="math-advice">Advice from others</h2>
+      <ul>
+        <li><a href="https://math.hmc.edu/su/wp-content/uploads/sites/10/2020/08/Guidelines-for-Good-Mathematical-Writing.pdf">Francis Su on writing mathematics (PDF)</a></li>
+        <li><a href="https://people.reed.edu/~zdaugherty/gradschool.html">Zajj Daugherty on applying to math PhD programs</a></li>
+        <li><a href="https://sites.math.washington.edu/~billey/advice/">Sara Billey’s advice for math students and postdocs</a></li>
+        <li><a href="https://terrytao.wordpress.com/career-advice/">Terence Tao’s math career advice by stage</a></li>
+      </ul>
+    </aside>
+  </div>
+</body>
+</html>

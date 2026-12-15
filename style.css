@@ -66,6 +66,32 @@ a:focus-visible {
   border-radius: 3px;
 }
 
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 30;
+  padding: 0.5rem 0.75rem;
+  background: var(--paper);
+  border: 2px solid var(--sage-dark);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+@media (min-width: 621px) {
+  #main-content {
+    scroll-margin-top: calc(var(--header-height) + 0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 /* Top navigation */
 .site-header {
   position: sticky;
