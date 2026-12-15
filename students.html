@@ -29,7 +29,12 @@
       margin-bottom: 0.85rem;
     }
 
-    .students-layout .students-advice {
+    .students-advice {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .students-advice .bubble {
       padding-inline: 1.25rem;
     }
 
@@ -67,7 +72,8 @@
         line-height: 1.5;
       }
 
-      .students-layout main {
+      .students-layout main,
+      .students-advice {
         gap: 1rem;
       }
 
@@ -96,7 +102,7 @@
       <div class="bubble">
         <h1 class="page-title">For Students</h1>
         <p>
-          If you’re in one of my current course at USC, course materials are posted on
+          If you’re in one of my current courses at USC, course materials are posted on
           <a href="https://brightspace.usc.edu/">USC Brightspace</a>.
           For materials from a course you took with me in the past, contact me.
         </p>
@@ -119,8 +125,8 @@
         <h2 id="recommendation-letters">Recommendation letters</h2>
         <p>
           If you’re thinking of asking me for a recommendation letter, consider how you did in my course(s) or projects.
-          Think about the work I saw firsthand, such as a presentation you gave, an argument you developed, or a question you pursued independently. 
-          Could I tell a reader about that work and convince them that you are a particularly qualitied applicant?
+          Think about the work I saw firsthand, such as a presentation you gave, an argument you developed, or a question you pursued independently.
+          Could I tell a reader about that work and convince them that you are a particularly qualified applicant?
         </p>
         <p>
           If you decide to ask me for a letter, please do so at least four weeks before your earliest deadline.
@@ -137,14 +143,24 @@
       </section>
     </main>
 
-    <aside class="bubble students-advice" aria-labelledby="math-advice">
-      <h2 id="math-advice">Advice from others</h2>
-      <ul>
-        <li><a href="https://math.hmc.edu/su/wp-content/uploads/sites/10/2020/08/Guidelines-for-Good-Mathematical-Writing.pdf">Francis Su on writing mathematics (PDF)</a></li>
-        <li><a href="https://people.reed.edu/~zdaugherty/gradschool.html">Zajj Daugherty on applying to math PhD programs</a></li>
-        <li><a href="https://sites.math.washington.edu/~billey/advice/">Sara Billey’s advice for math students and postdocs</a></li>
-        <li><a href="https://terrytao.wordpress.com/career-advice/">Terence Tao’s math career advice by stage</a></li>
-      </ul>
+    <aside class="students-advice" aria-label="Student resources">
+      <section class="bubble" aria-labelledby="writing-tips">
+        <h2 id="writing-tips">Writing tips</h2>
+        <ul>
+          <li><a href="https://math.hmc.edu/su/wp-content/uploads/sites/10/2020/08/Guidelines-for-Good-Mathematical-Writing.pdf">Francis Su on writing mathematics</a></li>
+          <li><a href="https://epubs.siam.org/pb-assets/files/SIAM_STYLE_GUIDE_2019.pdf">SIAM Style Guide</a></li>
+          <li><a href="https://www.ams.org/arc/styleguide/AMSstyleguide.pdf">AMS Style Guide</a></li>
+        </ul>
+      </section>
+
+      <section class="bubble" aria-labelledby="math-advice">
+        <h2 id="math-advice">Advice from others</h2>
+        <ul>
+          <li><a href="https://people.reed.edu/~zdaugherty/gradschool.html">Zajj Daugherty on applying to math PhD programs</a></li>
+          <li><a href="https://sites.math.washington.edu/~billey/advice/">Sara Billey’s advice for math students and postdocs</a></li>
+          <li><a href="https://terrytao.wordpress.com/career-advice/">Terence Tao’s math career advice by stage</a></li>
+        </ul>
+      </section>
     </aside>
   </div>
 </body>
