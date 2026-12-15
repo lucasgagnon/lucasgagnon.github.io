@@ -58,9 +58,6 @@
     /* Match the height of the 16:9 preview without cropping 4:3 slides. */
     .preview-4x3 img { width: 75%; margin-inline: auto; }
     .preview:hover img { border-color: var(--sage-dark); }
-    @media (max-width: 365px) {
-      .site-nav a { font-size: .9rem; padding-inline: .42rem; }
-    }
     @media (max-width: 720px) {
       .talk { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding-top: 1.15rem; }
       .preview { max-width: 360px; }
@@ -84,7 +81,7 @@
   <main class="layout talks">
     <section class="bubble" aria-labelledby="talks-title">
       <h1 class="page-title" id="talks-title">Talks</h1>
-      <p>A selection of slides from my research talks.</p>
+      <p>A selection of slides from my talks. See my <a href="../research.html">research page</a> for related papers and preprints.</p>
       <ul class="talk-list">
         <!-- Add each new talk at the top of this list, with its slides in a sibling folder. -->
         <li class="talk">

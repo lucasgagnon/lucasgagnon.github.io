@@ -434,6 +434,13 @@ footer p {
   }
 }
 
+@media (max-width: 365px) {
+  .site-nav a {
+    font-size: 0.9rem;
+    padding-inline: 0.42rem;
+  }
+}
+
 @media print {
   .site-header,
   footer,
