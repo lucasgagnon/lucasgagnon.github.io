@@ -34,7 +34,9 @@
     .talk p { margin-bottom: .8rem; font-size: 1rem; line-height: 1.5; }
     .talk .event { color: #565d58; font-size: .95rem; }
     .event time { white-space: nowrap; }
-    .links { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1.2rem; margin-top: 1.15rem; font-size: .95rem; }
+    .links { display: flex; align-items: baseline; flex-wrap: wrap; gap: .7rem 1.2rem; margin-top: 1.15rem; font-size: .95rem; }
+    .slide-action { display: grid; justify-items: start; gap: .3rem; }
+    .slide-note { color: var(--muted); font-size: .8rem; line-height: 1.3; }
     .slides {
       display: inline-flex;
       align-items: center;
@@ -90,10 +92,13 @@
             <h2>Formulas for Koornwinder polynomials</h2>
             <p>Joint work with Laura Colmenarejo and Arun Ram.</p>
             <div class="links">
-              <a class="slides" href="koornwinder/" aria-label="View slides for Formulas for Koornwinder polynomials">
-                View slides
-                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
-              </a>
+              <div class="slide-action">
+                <a class="slides" href="koornwinder/" aria-label="View slides for Formulas for Koornwinder polynomials" aria-describedby="koornwinder-format">
+                  View slides
+                  <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+                </a>
+                <small class="slide-note" id="koornwinder-format">Built in HTML5</small>
+              </div>
               <a href="https://arxiv.org/abs/2608.02810">Paper on arXiv</a>
             </div>
           </div>
@@ -107,10 +112,13 @@
             <h2>Double forest polynomials and the quasisymmetric flag variety</h2>
             <p>Joint work with Nantel Bergeron, Philippe Nadeau, Hunter Spink, and Vasu Tewari.</p>
             <div class="links">
-              <a class="slides" href="double-forest/" aria-label="View slides (AI import from keynote) for Double forest polynomials and the quasisymmetric flag variety">
-                View slides (AI import from keynote)
-                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
-              </a>
+              <div class="slide-action">
+                <a class="slides" href="double-forest/" aria-label="View slides for Double forest polynomials and the quasisymmetric flag variety" aria-describedby="double-forest-format">
+                  View slides
+                  <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+                </a>
+                <small class="slide-note" id="double-forest-format">AI import from Keynote</small>
+              </div>
               <span><a href="https://arxiv.org/abs/2504.15234" aria-label="Part 1, Equivariant quasisymmetry and noncrossing partitions on arXiv">Part 1</a> and <a href="https://arxiv.org/abs/2508.12171" aria-label="Part 2, The quasisymmetric flag variety on arXiv">Part 2</a> on Arxiv</span>
             </div>
           </div>
