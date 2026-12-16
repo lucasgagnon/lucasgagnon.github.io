@@ -84,13 +84,15 @@ title: Research - Lucas Gagnon
       color: var(--sage-dark);
       color: color-mix(in srgb, var(--tag-accent) 30%, var(--ink));
       font-size: 0.875rem;
-      font-weight: 600;
+      font-weight: 400;
       line-height: 1.3;
       text-decoration: none;
     }
 
     .publication-links > a[data-resource="arxiv"] {
       --tag-accent: #b31b1b;
+      border-color: color-mix(in srgb, var(--tag-accent) 22%, var(--paper));
+      background-color: color-mix(in srgb, var(--tag-accent) 9%, var(--paper));
     }
 
     .publication-links > a[data-resource="journal"] {
