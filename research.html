@@ -58,10 +58,68 @@ title: Research - Lucas Gagnon
       margin-bottom: 0.625rem;
     }
 
+    .publication-authors {
+      font-size: 0.9em;
+    }
+
     .publication-links {
       display: flex;
       flex-wrap: wrap;
-      column-gap: 0.85rem;
+      gap: 0.3rem 0.5rem;
+      margin-block: 0.25rem;
+    }
+
+    .publication-links > a {
+      --tag-accent: var(--sage-dark);
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.625rem;
+      max-width: 100%;
+      padding: 0.15rem 0.6rem;
+      border: 1px solid var(--line);
+      border-color: color-mix(in srgb, var(--tag-accent) 30%, var(--paper));
+      border-radius: 999px;
+      background-color: var(--sage);
+      background-color: color-mix(in srgb, var(--tag-accent) 14%, var(--paper));
+      color: var(--sage-dark);
+      color: color-mix(in srgb, var(--tag-accent) 30%, var(--ink));
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .publication-links > a[data-resource="arxiv"] {
+      --tag-accent: #b31b1b;
+      border-color: color-mix(in srgb, var(--tag-accent) 22%, var(--paper));
+      background-color: color-mix(in srgb, var(--tag-accent) 9%, var(--paper));
+    }
+
+    .publication-links > a[data-resource="journal"] {
+      --tag-accent: #265e9b;
+      font-weight: 700;
+    }
+
+    .publication-links > a[data-resource="code"] {
+      --tag-accent: #7449a0;
+    }
+
+    .publication-links > a[data-resource="abstract"] {
+      --tag-accent: #34766d;
+    }
+
+    .publication-links > a[data-resource="poster"] {
+      --tag-accent: #a87722;
+    }
+
+    .publication-links > a:hover {
+      border-color: currentColor;
+      text-decoration: underline;
+    }
+
+    .publication-links > a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
     }
 
     @media (min-width: 621px) {
@@ -137,41 +195,41 @@ title: Research - Lucas Gagnon
         <ol class="publication-list">
           <li value="11">
             <b>Components of subregular $\Delta$-Hessenberg varieties</b>
+            <div class="publication-authors">With <a href="https://www.uidaho.edu/people/awoo">Alex Woo</a> and <a href="https://carolezijingzhuang.github.io/AcademicWebsite/">Zijing (Carole) Zhuang</a>.</div>
             <div class="publication-links">
-              <a href="https://arxiv.org/abs/2612.23569">arXiv:2612.23569</a>
+              <a href="https://arxiv.org/abs/2612.23569" data-resource="arxiv">arXiv:2612.23569</a>
             </div>
-            <div>With <a href="https://www.uidaho.edu/people/awoo">Alex Woo</a> and <a href="https://carolezijingzhuang.github.io/AcademicWebsite/">Zijing (Carole) Zhuang</a>.</div>
           </li>
           <li value="10">
             <b>Formulas for Koornwinder Polynomials</b>
+            <div class="publication-authors">With <a href="https://sites.google.com/view/l-colmenarejo/home">Laura Colmenarejo</a> and <a href="https://math.soimeme.org/~arunram/">Arun Ram</a>.</div>
             <div class="publication-links">
-              <a href="https://arxiv.org/abs/2608.02810">arXiv:2608.02810</a>
-              <a href="https://github.com/lucasgagnon/KoornwinderPolynomials">SageMath code</a>
+              <a href="https://arxiv.org/abs/2608.02810" data-resource="arxiv">arXiv:2608.02810</a>
+              <a href="https://github.com/lucasgagnon/KoornwinderPolynomials" data-resource="code">SageMath code</a>
             </div>
-            <div>With <a href="https://sites.google.com/view/l-colmenarejo/home">Laura Colmenarejo</a> and <a href="https://math.soimeme.org/~arunram/">Arun Ram</a>.</div>
           </li>
           <li value="9">
             <b>The Quasisymmetric Grassmannian</b>
+            <div class="publication-authors">With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a>.</div>
             <div class="publication-links">
-              <a href="https://arxiv.org/abs/2604.24903">arXiv:2604.24903</a>
+              <a href="https://arxiv.org/abs/2604.24903" data-resource="arxiv">arXiv:2604.24903</a>
             </div>
-            <div>With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a>.</div>
           </li>
           <li value="8">
             <b>The Coxeter Flag Variety</b>
+            <div class="publication-authors">With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a>.</div>
             <div class="publication-links">
-              <a href="https://arxiv.org/abs/2601.23111">arXiv:2601.23111</a>
-              <a href="https://sites.math.washington.edu/fpsac2026/public/abstracts/gagnon.pdf">Refereed FPSAC extended abstract</a>
-              <a href="Documents/FPSAC.26.Gagnon.Poster.pdf">Poster</a>
+              <a href="https://arxiv.org/abs/2601.23111" data-resource="arxiv">arXiv:2601.23111</a>
+              <a href="https://sites.math.washington.edu/fpsac2026/public/abstracts/gagnon.pdf" data-resource="abstract">Refereed FPSAC extended abstract</a>
+              <a href="Documents/FPSAC.26.Gagnon.Poster.pdf" data-resource="poster">Poster</a>
             </div>
-            <div>With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a>.</div>
           </li>
           <li value="5">
             <b>Equivariant quasisymmetry and noncrossing partitions</b>
+            <div class="publication-authors">With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://math.univ-lyon1.fr/~nadeau/">Philippe Nadeau</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a>.</div>
             <div class="publication-links">
-              <a href="https://arxiv.org/abs/2504.15234">arXiv:2504.15234</a>
+              <a href="https://arxiv.org/abs/2504.15234" data-resource="arxiv">arXiv:2504.15234</a>
             </div>
-            <div>With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://math.univ-lyon1.fr/~nadeau/">Philippe Nadeau</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a>.</div>
           </li>
         </ol>
       </section>
@@ -181,51 +239,51 @@ title: Research - Lucas Gagnon
         <ol class="publication-list">
           <li value="7">
             <b>The quasisymmetric flag variety: a toric complex on noncrossing partitions</b>
+            <div class="publication-authors">With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://math.univ-lyon1.fr/~nadeau/">Philippe Nadeau</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a>.</div>
             <div class="publication-links">
-              <a href="https://arxiv.org/abs/2508.12171">arXiv:2508.12171</a>
-              <a href="https://doi.org/10.1017/fmp.2026.10034">Forum of Mathematics, Pi</a>
+              <a href="https://doi.org/10.1017/fmp.2026.10034" data-resource="journal">Forum of Mathematics, Pi</a>
+              <a href="https://arxiv.org/abs/2508.12171" data-resource="arxiv">arXiv:2508.12171</a>
             </div>
-            <div>With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://math.univ-lyon1.fr/~nadeau/">Philippe Nadeau</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a>.</div>
           </li>
           <li value="6">
             <b>When are Hopf algebras determined by integer sequences?</b>
+            <div class="publication-authors">With Nicolas Andrews, <a href="https://felixgelinas.github.io">Felix Gelinas</a>, Eric Schlums, and <a href="https://garsia.math.yorku.ca/~zabrocki/">Mike Zabrocki</a>.</div>
             <div class="publication-links">
-              <a href="https://arxiv.org/abs/2505.06941">arXiv:2505.06941</a>
-              <a href="https://doi.org/10.1016/j.jpaa.2026.108326">Journal of Pure and Applied Algebra</a>
+              <a href="https://doi.org/10.1016/j.jpaa.2026.108326" data-resource="journal">Journal of Pure and Applied Algebra</a>
+              <a href="https://arxiv.org/abs/2505.06941" data-resource="arxiv">arXiv:2505.06941</a>
             </div>
-            <div>With Nicolas Andrews, <a href="https://felixgelinas.github.io">Felix Gelinas</a>, Eric Schlums, and <a href="https://garsia.math.yorku.ca/~zabrocki/">Mike Zabrocki</a>.</div>
           </li>
           <li value="4">
             <b>The excedance quotient of the Bruhat order, Quasisymmetric Varieties and Temperley-Lieb algebras</b>
+            <div class="publication-authors">With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>.</div>
             <div class="publication-links">
-              <a href="https://arxiv.org/abs/2302.10814">arXiv:2302.10814</a>
-              <a href="https://doi.org/10.1112/jlms.13007">JLMS</a>
-              <a href="https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2024/67.html">Refereed FPSAC extended abstract</a>
-              <a href="https://fpsac2024.rub.de/public/submitted_posters/gagnon.pdf">Poster</a>
+              <a href="https://doi.org/10.1112/jlms.13007" data-resource="journal">JLMS</a>
+              <a href="https://arxiv.org/abs/2302.10814" data-resource="arxiv">arXiv:2302.10814</a>
+              <a href="https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2024/67.html" data-resource="abstract">Refereed FPSAC extended abstract</a>
+              <a href="https://fpsac2024.rub.de/public/submitted_posters/gagnon.pdf" data-resource="poster">Poster</a>
             </div>
-            <div>With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>.</div>
           </li>
           <li value="3">
             <b>A unipotent realization of the chromatic quasisymmetric function</b>
             <div class="publication-links">
-              <a href="https://arxiv.org/abs/2211.06981">arXiv:2211.06981</a>
-              <a href="https://doi.org/10.2140/ant.2024.18.1737">Algebra and Number Theory</a>
-              <a href="https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2023/72.pdf">Refereed FPSAC extended abstract</a>
-              <a href="https://fpsac23.math.ucdavis.edu/schedule/slides/Poster%20session%202/21%20FPSAC.23.Gagnon.Poster.pdf">Poster</a>
+              <a href="https://doi.org/10.2140/ant.2024.18.1737" data-resource="journal">Algebra and Number Theory</a>
+              <a href="https://arxiv.org/abs/2211.06981" data-resource="arxiv">arXiv:2211.06981</a>
+              <a href="https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2023/72.pdf" data-resource="abstract">Refereed FPSAC extended abstract</a>
+              <a href="https://fpsac23.math.ucdavis.edu/schedule/slides/Poster%20session%202/21%20FPSAC.23.Gagnon.Poster.pdf" data-resource="poster">Poster</a>
             </div>
           </li>
           <li value="2">
             <b>A GL-compatible Hopf algebra of unitriangular class functions</b>
             <div class="publication-links">
-              <a href="https://arxiv.org/abs/2211.05960">arXiv:2211.05960</a>
-              <a href="https://doi.org/10.1016/j.jalgebra.2023.05.040">Journal of Algebra</a>
+              <a href="https://doi.org/10.1016/j.jalgebra.2023.05.040" data-resource="journal">Journal of Algebra</a>
+              <a href="https://arxiv.org/abs/2211.05960" data-resource="arxiv">arXiv:2211.05960</a>
             </div>
           </li>
           <li value="1">
             <b>The combinatorics of normal subgroups in the unipotent upper triangular group</b>
             <div class="publication-links">
-              <a href="https://arxiv.org/abs/2012.00108">arXiv:2012.00108</a>
-              <a href="https://doi.org/10.5070/C61055381">Combinatorial Theory</a>
+              <a href="https://doi.org/10.5070/C61055381" data-resource="journal">Combinatorial Theory</a>
+              <a href="https://arxiv.org/abs/2012.00108" data-resource="arxiv">arXiv:2012.00108</a>
             </div>
           </li>
         </ol>
@@ -235,9 +293,9 @@ title: Research - Lucas Gagnon
         <h2 id="in-preparation" tabindex="-1">In preparation</h2>
         <p>If you'd like to know more about these projects, get in touch.</p>
         <ul>
-          <li><b>The peak quasisymmetric flag variety I: Schubert calculus</b>.  <br> With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a>.  </li>
-          <li><b>Puzzle rules for multiplying forest polynomials</b>. <br>  With Justin Beatty, Parker Valdimiroff, and <a href="https://sites.google.com/view/jiayi-wen">Jiayi Wen</a>.  </li>
-          <li><b>Comparing Cherednik algebras</b>.  <br> With <a href="https://sites.google.com/view/l-colmenarejo/home">Laura Colmenarejo</a>, <a href="https://euclid.colorado.edu/~thiemn/">Nat Thiem</a>, and <a href="https://math.soimeme.org/~arunram/">Arun Ram</a>.</li>
+          <li><b>The peak quasisymmetric flag variety I: Schubert calculus</b>.  <br> <span class="publication-authors">With <a href="https://bergeron.mathstats.yorku.ca/">Nantel Bergeron</a>, <a href="https://www.math.utoronto.ca/hspink/">Hunter Spink</a>, and <a href="https://www.math.toronto.edu/vvtewari/">Vasu Tewari</a>.</span>  </li>
+          <li><b>Puzzle rules for multiplying forest polynomials</b>. <br>  <span class="publication-authors">With Justin Beatty, Parker Valdimiroff, and <a href="https://sites.google.com/view/jiayi-wen">Jiayi Wen</a>.</span>  </li>
+          <li><b>Comparing Cherednik algebras</b>.  <br> <span class="publication-authors">With <a href="https://sites.google.com/view/l-colmenarejo/home">Laura Colmenarejo</a>, <a href="https://euclid.colorado.edu/~thiemn/">Nat Thiem</a>, and <a href="https://math.soimeme.org/~arunram/">Arun Ram</a>.</span></li>
         </ul>
       </section>
     </main>
