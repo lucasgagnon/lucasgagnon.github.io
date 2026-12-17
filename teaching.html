@@ -21,8 +21,31 @@ nav: teaching
       }
     }
 
+    .course-list {
+      list-style: none;
+      padding-inline-start: 1rem;
+    }
+
+    .course-list summary {
+      cursor: pointer;
+      list-style-position: outside;
+      padding-block: 0.2rem;
+    }
+
+    .course-list summary::marker {
+      color: var(--sage-dark);
+    }
+
+    .course-list p,
+    .course-list ul,
+    .course-list ul > li + li {
+      margin-block: 0.25rem 0;
+    }
+
     .course-term {
+      font-size: var(--secondary-font-size);
       font-style: italic;
+      white-space: nowrap;
     }
 
     .image-rail-track {
@@ -62,46 +85,83 @@ nav: teaching
       </section>
 
       <section class="bubble">
-        <h2>Teaching at University of Southern California</h2>
-        <ul>
-          <li><b>Applied Combinatorics</b> – <span class="course-term">Spring, Fall 2026</span><br> A first undergraduate course in combinatorics, following Bona's <em>Introduction to Enumerative and Analytic Combinatorics</em> (Fall 2026) and <em>A Walk Through Combinatorics</em> (Spring 2026).</li>
-          <li><b>Precalculus for Business and Economics</b> – <span class="course-term">Fall 2025</span><br> A tour of algebraic and exponential functions, covering abstract properties, graphing, and interpreting models.</li>
+        <h2>University of Southern California</h2>
+        <ul class="course-list" role="list">
+          <li>
+            <strong>Applied Combinatorics</strong> <span class="course-term">– Spring, Fall 2026</span>
+            <p>A first undergraduate course in combinatorics, following Bona's <em>Introduction to Enumerative and Analytic Combinatorics</em> (Fall 2026) and <em>A Walk Through Combinatorics</em> (Spring 2026).</p>
+          </li>
+          <li>
+            <details>
+              <summary><strong>Precalculus for Business and Economics</strong> <span class="course-term">– Fall 2025</span></summary>
+              <p>A tour of algebraic and exponential functions, covering abstract properties, graphing, and interpreting models.</p>
+            </details>
+          </li>
         </ul>
       </section>
 
       <section class="bubble">
-        <h2>Teaching at York University</h2>
-        <ul>
-          <li><b>Advanced Linear Algebra</b> – <span class="course-term">Spring 2025</span><br> An axiomatic treatment of linear algebra for students who have completed a course in matrix-vector methods. Covers abstract vector spaces, linear transformations, coordinates and matrix theory, inner product spaces, and orthogonality.</li>
-          <li><b>Calculus for Life Sciences</b> – <span class="course-term">Spring 2024</span><br> An introduction to differential calculus with an emphasis on applications to biology and medicine. Covers limits, continuity, techniques and applications of differentiation.</li>
-          <li><b>Problems, Conjectures, and Proofs</b> – <span class="course-term">Spring 2023</span><br> Introduces new majors to rigorous mathematical proof and communication using topics from logic, algebra, number theory, and combinatorics.</li>
+        <h2>York University</h2>
+        <ul class="course-list" role="list">
+          <li>
+            <details>
+              <summary><strong>Advanced Linear Algebra</strong> <span class="course-term">– Spring 2025</span></summary>
+              <p>An axiomatic treatment of linear algebra for students who have completed a course in matrix-vector methods. Covers abstract vector spaces, linear transformations, coordinates and matrix theory, inner product spaces, and orthogonality.</p>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><strong>Calculus for Life Sciences</strong> <span class="course-term">– Spring 2024</span></summary>
+              <p>An introduction to differential calculus with an emphasis on applications to biology and medicine. Covers limits, continuity, techniques and applications of differentiation.</p>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><strong>Problems, Conjectures, and Proofs</strong> <span class="course-term">– Spring 2023</span></summary>
+              <p>Introduces new majors to rigorous mathematical proof and communication using topics from logic, algebra, number theory, and combinatorics.</p>
+            </details>
+          </li>
         </ul>
       </section>
 
       <section class="bubble">
-        <h2>Teaching at University of Colorado</h2>
-        <ul>
-          <li><b>Assistant Course Coordinator for Multivariable Calculus</b> – <span class="course-term">AY 2021-22</span><br> Coordinated TAs and recitations, improved course curriculum and materials, and miscellaneous administrative responsibilities.</li>
+        <h2>University of Colorado</h2>
+        <ul class="course-list" role="list">
           <li>
-            <b>Co-seminar in Calculus:</b> Offered through the <a href="https://www.colorado.edu/sasc/">Student Academic Support Center (SASC)</a>. 
-            These one-credit seminars, which serve students traditionally underserved in higher education, reinforce core concepts in the primary course, strengthen problem-solving skills, and develop effective study strategies.
+            <details>
+              <summary><strong>Assistant Course Coordinator for Multivariable Calculus</strong> <span class="course-term">– AY 2021-22</span></summary>
+              <p>Coordinated TAs and recitations, improved course curriculum and materials, and miscellaneous administrative responsibilities.</p>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><strong>Co-seminar in Calculus</strong></summary>
+              <p>Offered through the <a href="https://www.colorado.edu/sasc/">Student Academic Support Center (SASC)</a>.
+              These one-credit seminars, which serve students traditionally underserved in higher education, reinforce core concepts in the primary course, strengthen problem-solving skills, and develop effective study strategies.</p>
+            </details>
             <ul>
-              <li>Multivariable Calculus – <span class="course-term">Fall 2020, Spring 2021</span></li>
-              <li>Calculus II – <span class="course-term">Spring 2020</span></li>
+              <li>Multivariable Calculus <span class="course-term">– Fall 2020, Spring 2021</span></li>
+              <li>Calculus II <span class="course-term">– Spring 2020</span></li>
             </ul>
           </li>
           <li>
-            <b>Calculus 1:</b> Covers limits, continuity, techniques and applications of differentiation, the concept of integration, and the fundamental theorem of calculus.
+            <details>
+              <summary><strong>Calculus 1</strong></summary>
+              <p>Covers limits, continuity, techniques and applications of differentiation, the concept of integration, and the fundamental theorem of calculus.</p>
+            </details>
             <ul>
-              <li>Instructor of record – <span class="course-term">Spring 2019</span></li>
-              <li>Recitation/teaching assistant – <span class="course-term">Fall 2017</span></li>
+              <li>Instructor of record <span class="course-term">– Spring 2019</span></li>
+              <li>Recitation/teaching assistant <span class="course-term">– Fall 2017</span></li>
             </ul>
           </li>
           <li>
-            <b>Calculus 2:</b> Covers techniques and applications of integration, sequences, series, Taylor series, separable differential equations, and Calculus with parametric and polar equations.
+            <details>
+              <summary><strong>Calculus 2</strong></summary>
+              <p>Covers techniques and applications of integration, sequences, series, Taylor series, separable differential equations, and Calculus with parametric and polar equations.</p>
+            </details>
             <ul>
-              <li>Instructor of record – <span class="course-term">Spring 2019, Fall 2019</span></li>
-              <li>Recitation/teaching assistant – <span class="course-term">Spring 2018</span></li>
+              <li>Instructor of record <span class="course-term">– Spring 2019, Fall 2019</span></li>
+              <li>Recitation/teaching assistant <span class="course-term">– Spring 2018</span></li>
             </ul>
           </li>
         </ul>
