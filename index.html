@@ -1,14 +1,13 @@
 ---
-layout: default
+layout: none
 title: Lucas Gagnon
+nav: home
 ---
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lucas Gagnon – Home</title>
-  <link rel="stylesheet" href="style.css?v=0faaccce">
+  {% include site-meta.html %}
+  {% include site-stylesheet.html %}
   <style>
     .image-box img {
       border-color: var(--line);
@@ -17,18 +16,7 @@ title: Lucas Gagnon
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="site-title" href="index.html">Lucas Gagnon</a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="research.html">Research</a>
-        <a href="talks/">Talks</a>
-        <a href="teaching.html">Teaching</a>
-        <a href="cv.html">CV</a>
-      </nav>
-    </div>
-  </header>
+  {% include site-header.html %}
 
   <div class="layout">
     <main id="main-content" tabindex="-1">

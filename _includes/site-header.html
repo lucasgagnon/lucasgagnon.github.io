@@ -1,0 +1,22 @@
+{% assign home_href = 'index.html' %}
+{% assign talks_href = 'talks/' %}
+{% assign parent_path = '' %}
+{% if page.nav == 'talks' %}
+  {% assign home_href = '../' %}
+  {% assign talks_href = './' %}
+  {% assign parent_path = '../' %}
+{% else %}
+  <a class="skip-link" href="#main-content">Skip to content</a>
+{% endif %}
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-title" href="{{ home_href }}">Lucas Gagnon</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="{{ home_href }}"{% if page.nav == 'home' %} aria-current="page"{% endif %}>Home</a>
+        <a href="{{ parent_path }}research.html"{% if page.nav == 'research' %} aria-current="page"{% endif %}>Research</a>
+        <a href="{{ talks_href }}"{% if page.nav == 'talks' %} aria-current="page"{% endif %}>Talks</a>
+        <a href="{{ parent_path }}teaching.html"{% if page.nav == 'teaching' %} aria-current="page"{% endif %}>Teaching</a>
+        <a href="{{ parent_path }}cv.html"{% if page.nav == 'cv' %} aria-current="page"{% endif %}>CV</a>
+      </nav>
+    </div>
+  </header>

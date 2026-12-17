@@ -1,11 +1,13 @@
+---
+layout: none
+title: Talks – Lucas Gagnon
+description: Slides from research talks by Lucas Gagnon in algebraic combinatorics.
+nav: talks
+---
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Talks – Lucas Gagnon</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <meta name="description" content="Slides from research talks by Lucas Gagnon in algebraic combinatorics.">
+  {% include site-meta.html %}
   <script>
     // Preserve links shared when the Koornwinder presentation was at /talks/.
     function followSlideLink() {
@@ -16,7 +18,7 @@
     followSlideLink();
     window.addEventListener('hashchange', followSlideLink);
   </script>
-  <link rel="stylesheet" href="../style.css?v=0faaccce">
+  {% include site-stylesheet.html %}
   <style>
     .talks { grid-template-columns: minmax(0, 1fr); }
     .talk-list { margin: 0; padding: 0; list-style: none; }
@@ -64,18 +66,7 @@
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="site-title" href="../">Lucas Gagnon</a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="../">Home</a>
-        <a href="../research.html">Research</a>
-        <a href="./" aria-current="page">Talks</a>
-        <a href="../teaching.html">Teaching</a>
-        <a href="../cv.html">CV</a>
-      </nav>
-    </div>
-  </header>
+  {% include site-header.html %}
 
   <main class="layout talks">
     <section class="bubble" aria-labelledby="talks-title">
