@@ -165,6 +165,7 @@ a:focus-visible {
   grid-template-columns: minmax(0, 820px) minmax(190px, 1fr);
   gap: clamp(1.5rem, 3vw, 2.75rem);
   align-items: start;
+  line-height: 1.5;
 }
 
 main {
@@ -292,10 +293,6 @@ li > ol {
   max-width: none;
 }
 
-.cv-bubble {
-  padding: clamp(1rem, 2vw, 1.5rem);
-}
-
 .cv-pdf {
   display: block;
   width: 100%;
@@ -303,10 +300,6 @@ li > ol {
   min-height: 620px;
   border: 1px solid var(--line);
   background: #fff;
-}
-
-.cv-bubble p {
-  margin-top: 1rem;
 }
 
 /* Alternate landing-page layout used by tester.html */
